@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeZe English - Trang khóa học</title>
+    <style>
+        /* ===== Reset cơ bản ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-color: #ffba42;
+            background-image: url("images/vientrai.png"), url("images/vientrai.png");
+            background-repeat: repeat-y, repeat-y;
+            background-position: left center, right center;
+            background-size: 300px auto, 300px auto;
+        }
+
+        /* ===== Thanh chạy chữ ===== */
+        .infiniteslide_wrap {
+            width: 100%;
+            overflow: hidden;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 10px 0;
+            white-space: nowrap;
+        }
+
+        .slide-track {
+            display: inline-block;
+            animation: slide 10s linear infinite;
+        }
+
+        .infiniteslide {
+            display: inline-block;
+            padding-right: 50px;
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ===== Header / Navbar ===== */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #00537a;
+            padding: 10px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+        }
+
+        .logo span a {
+            color: #ffcc00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu li a {
+            color: #ffba42;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .menu li a:hover {
+            text-decoration: underline;
+        }
+
+        .cta {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cta:hover {
+            background-color: #ffdb4d;
+        }
+
+        /* ===== Nội dung chính ===== */
+        main {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video video {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+        }
+
+        .box-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .box img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .intro_text {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffcc00;
+        }
+
+        .custom-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .custom-list li {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .custom-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: green;
+            font-weight: bold;
+        }
+
+        /* ===== Form ===== */
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        form label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fbfbfb;
+        }
+
+        form input[type="submit"] {
+            width: 40%;
+            padding: 12px;
+            margin: 0 auto;
+            background-color: #00537a;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            text-align: center;
+        }
+
+        form span {
+            color: red;
+        }
+
+        /* ===== Footer ===== */
+                footer {
+            background: #00537a;
+            color: #ddd;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffba42;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-links ul,
+        .footer-contact p {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 6px 0;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #ddd;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        .footer-contact img {
+            width: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons img {
+            width: 32px;
+            transition: transform 0.3s;
+        }
+
+        .social-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #aaa;
+            margin-top: 20px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* ===== Nút lên đầu trang ===== */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .box-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ảnh động */
+        .image-link img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            /* hiệu ứng mượt */
+        }
+
+        .image-link:hover img {
+            transform: scale(1.05);
+            /* phóng to nhẹ */
+            filter: brightness(1.2);
+            /* sáng hơn */
+            cursor: pointer;
+            /* đổi con trỏ chuột */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header chạy chữ -->
+    <div class="infiniteslide_wrap">
+        <div class="slide-track">
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo1.png" alt="Logo">
+            <span><a href="index.html">ZeZe English</a></span>
+        </div>
+        <ul class="menu">
+                <li><a href="course.html">Lịch học</a></li>
+                <li><a href="teacher.html">Giáo viên ZeZe</a></li>
+                <li><a href="gioithieu.html">Giới thiệu</a></li>
+        </ul>
+        <a href="dangkythithu.html" class="cta">Đăng ký </a>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <div class="video">
+            <video autoplay muted loop playsinline>
+                <source src="video/intro.mp4" type="video/mp4">
+                Trình duyệt không hỗ trợ video.
+            </video>
+        </div>
+
+        <div class="box-container">
+            <div class="box">
+                <h3 class="intro_text">Giới thiệu Trung tâm Tiếng Anh ZeZe</h3>
+                <p>ZeZe English là người bạn đồng hành lý tưởng trên con đường học tiếng Anh của bạn. Tại đây, bạn sẽ
+                    được học trong môi trường năng động, gặp gỡ các giáo viên tận tâm và tham gia các khóa học phù hợp
+                    với mọi lứa tuổi và mục tiêu – <strong>từ giao tiếp hàng ngày, luyện thi IELTS, SAT, đến học tiếng
+                        Anh cho công việc</strong>. Học tại ZeZe, bạn vừa nâng cao kỹ năng vừa tự tin trải nghiệm niềm
+                    vui học tập.</p>
+
+                <a href="gioithieu.html" class="image-link">
+                    <img src="images/gioithieu.jpg" alt="Giới thiệu">
+                </a>
+            </div>
+
+            <div class="box">
+                <h3 class="intro_text">Đội ngũ giảng viên xịn xò</h3>
+                <p>Đội ngũ giảng viên <strong>ZeZe English</strong> là những <em>chuyên gia tận tâm</em>, giàu kinh
+                    nghiệm và đam mê giảng dạy. Họ luôn <strong>truyền cảm hứng</strong> và <em>hỗ trợ học viên tối
+                        đa</em> trong việc nâng cao kỹ năng tiếng Anh, từ giao tiếp hàng ngày đến luyện thi IELTS và
+                    SAT.</p>
+
+                <a href="teacher.html" class="image-link">
+                    <img src="images/sumenh.jpg" alt="Sứ mệnh">
+                </a>
+
+            </div>
+
+            <div class="box">
+                <h3 class="intro_text">Lý do chọn ZeZe</h3>
+                <ul class="custom-list">
+                    <li>Cam kết đầu ra rõ ràng</li>
+                    <li>Giáo trình chuẩn quốc tế</li>
+                    <li>Phương pháp học tập hiệu quả</li>
+                </ul>
+                <img src="images/lydo.jpg" alt="Cam kết">
+            </div>
+
+            <div class="box">
+                <h3 class="intro_text">Thông tin đăng ký</h3>
+                <form>
+                    <label for="fullname">Họ và tên<span>*</span></label>
+                    <input type="text" id="fullname" required>
+
+                    <label for="birthday">Năm sinh<span>*</span></label>
+                    <input type="text" id="birthday" required>
+
+                    <label for="phone">Số điện thoại<span>*</span></label>
+                    <input type="tel" id="phone" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email">
+
+                    <label for="khoahoc">Khóa học<span>*</span></label>
+                    <select id="khoahoc" required>
+                        <option value="">---</option>
+                        <option value="ielts1">IELTS cơ bản</option>
+                        <option value="ielts2">IELTS cấp tốc</option>
+                        <option value="sat">SAT</option>
+                        <option value="pronunciation">Phát âm</option>
+                        <option value="grammar">Ngữ pháp</option>
+                    </select>
+
+                    <input type="submit" value="Gửi">
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="https://instagram.com"><img src="images/instagram.png" alt="Instagram"></a>
+                    <a href="https://twitter.com"><img src="images/twitter.png" alt="Twitter"></a>
+                </div>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Khóa học</h4>
+                <ul>
+                    <span>
+                        <li><a href="cd1.html">IELTS cơ bản</a></li>
+                        <li><a href="cd2.html">IELTS cấp tốc</a></li>
+                        <li><a href="cd3.html">SAT</a></li>
+                        <li><a href="cd4.html">Phát âm</a></li>
+                        <li><a href="cd5.html">Ngữ pháp</a></li>
+                    </span>
+                </ul>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Các cơ sở</h4>
+                <ul>
+                    <li><strong>Cơ sở 1:</strong> Trần Duy Hưng, Hà Nội</li>
+                    <li><strong>Cơ sở 2:</strong> Hoàng Minh Giám, Hà Nội</li>
+                    <li><strong>Cơ sở 3:</strong> Nguyễn Khánh Toàn, Hà Nội</li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Công ty chúng tôi</h4>
+                <p><img src="images/gps.png" alt=""> Hà Nội (Trụ sở)</p>
+                <p><img src="images/mail.png" alt=""> info@zeze.edu.vn</p>
+                <p><img src="images/telephone.png" alt=""> 0982.166.634</p>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2025 ZeZe English</div>
+    </footer>
+
+    <!-- Nút lên đầu trang -->
+    <button id="backToTop">↑</button>
+
+    <script>
+        const backToTop = document.getElementById("backToTop");
+        window.addEventListener("scroll", () => {
+            backToTop.style.display = window.scrollY > 5 ? "block" : "none";
+        });
+        backToTop.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+</body>
+
+</html>

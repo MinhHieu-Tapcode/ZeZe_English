@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeZe English - Trang khóa học</title>
+    <style>
+        /* ===== Reset cơ bản ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-color: #ffba42;
+            background-image: url("images/vientrai.png"), url("images/vientrai.png");
+            background-repeat: repeat-y, repeat-y;
+            /* không lặp lại */
+            background-position: left top, right top;
+            /* đặt bên trái và bên phải */
+            background-size: 350px auto, 350px auto;
+            /* mở rộng 1 chút, chiều rộng 350px */
+        }
+
+        /* ===== Phần giới thiệu khóa học ===== */
+        .course-intro h2 {
+            color: #00537a;
+            /* màu xanh đậm */
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .course-intro p {
+            color: #003f5c;
+            /* xanh nhạt hơn cho mô tả */
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* ===== Thanh chạy chữ ===== */
+        .infiniteslide_wrap {
+            width: 100%;
+            overflow: hidden;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 10px 0;
+            white-space: nowrap;
+        }
+
+        .slide-track {
+            display: inline-block;
+            animation: slide 10s linear infinite;
+        }
+
+        .infiniteslide {
+            display: inline-block;
+            padding-right: 50px;
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ===== Header / Navbar ===== */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #00537a;
+            padding: 10px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+        }
+
+        .logo span a {
+            color: #ffcc00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu li a {
+            color: #ffba42;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .menu li a:hover {
+            text-decoration: underline;
+        }
+
+        .cta {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cta:hover {
+            background-color: #ffdb4d;
+        }
+
+        /* ===== Nội dung chính ===== */
+        main {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video video {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+        }
+
+        .box-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .box img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .intro_text {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffcc00;
+        }
+
+        .custom-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .custom-list li {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .custom-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: green;
+            font-weight: bold;
+        }
+
+        /* ===== Form ===== */
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        form label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fbfbfb;
+        }
+
+        form input[type="submit"] {
+            width: 40%;
+            padding: 12px;
+            margin: 0 auto;
+            background-color: #00537a;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            text-align: center;
+        }
+
+        form span {
+            color: red;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #00537a;
+            color: #ddd;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffba42;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-links ul,
+        .footer-contact p {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 6px 0;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #ddd;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        .footer-contact img {
+            width: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons img {
+            width: 32px;
+            transition: transform 0.3s;
+        }
+
+        .social-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #aaa;
+            margin-top: 20px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* ===== Nút lên đầu trang ===== */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .box-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ảnh động */
+        .image-link img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            /* hiệu ứng mượt */
+        }
+
+        .image-link:hover img {
+            transform: scale(1.05);
+            /* phóng to nhẹ */
+            filter: brightness(1.2);
+            /* sáng hơn */
+            cursor: pointer;
+            /* đổi con trỏ chuột */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header chạy chữ -->
+    <div class="infiniteslide_wrap">
+        <div class="slide-track">
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo1.png" alt="Logo">
+            <span><a href="index.html">ZeZe English</a></span>
+        </div>
+        <ul class="menu">
+            <li><a href="course.html">Lịch học</a></li>
+            <li><a href="teacher.html">Giáo viên ZeZe</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+        </ul>
+        <a href="dangkythithu.html" class="cta">Đăng ký </a>
+    </header>
+
+
+    <main>
+    <!-- Title / Giới thiệu form đăng ký tư vấn -->
+    <section class="course-intro">
+        <h2>Đăng ký tư vấn tại ZeZe English</h2>
+        <p><strong>Vui lòng điền thông tin dưới đây để nhận được tư vấn chi tiết từ chúng tôi.</strong></p>
+    </section>
+
+    <!-- Form đăng ký -->
+    <form action="submit_form.php" method="post">
+        <label for="fullname">Họ và tên <span>*</span></label>
+        <input type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên" required>
+
+        <label for="email">Email <span>*</span></label>
+        <input type="email" id="email" name="email" placeholder="Nhập email" required>
+
+        <label for="phone">Số điện thoại <span>*</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại" required>
+
+        <label for="course">Khóa học quan tâm</label>
+        <select id="course" name="course">
+            <option value="">-- Chọn khóa học --</option>
+            <option value="ielts_basic">IELTS cơ bản</option>
+            <option value="ielts_fasttrack">IELTS cấp tốc</option>
+            <option value="sat">SAT</option>
+            <option value="pronunciation">Luyện phát âm</option>
+            <option value="grammar">Luyện ngữ pháp</option>
+        </select>
+
+        <label for="message">Nội dung</label>
+        <textarea id="message" name="message" rows="5" placeholder="Ghi chú hoặc yêu cầu thêm..."></textarea>
+
+        <input type="submit" value="Gửi">
+    </form>
+</main>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="https://instagram.com"><img src="images/instagram.png" alt="Instagram"></a>
+                    <a href="https://twitter.com"><img src="images/twitter.png" alt="Twitter"></a>
+                </div>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Khóa học</h4>
+                <ul>
+                    <span>
+                        <li><a href="cd1.html">IELTS cơ bản</a></li>
+                        <li><a href="cd2.html">IELTS cấp tốc</a></li>
+                        <li><a href="cd3.html">SAT</a></li>
+                        <li><a href="cd4.html">Phát âm</a></li>
+                        <li><a href="cd5.html">Ngữ pháp</a></li>
+                    </span>
+                </ul>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Các cơ sở</h4>
+                <ul>
+                    <li><strong>Cơ sở 1:</strong> Trần Duy Hưng, Hà Nội</li>
+                    <li><strong>Cơ sở 2:</strong> Hoàng Minh Giám, Hà Nội</li>
+                    <li><strong>Cơ sở 3:</strong> Nguyễn Khánh Toàn, Hà Nội</li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Công ty chúng tôi</h4>
+                <p><img src="images/gps.png" alt=""> Hà Nội (Trụ sở)</p>
+                <p><img src="images/mail.png" alt=""> info@zeze.edu.vn</p>
+                <p><img src="images/telephone.png" alt=""> 0982.166.634</p>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2025 ZeZe English</div>
+    </footer>
+
+    <!-- Nút lên đầu trang -->
+    <button id="backToTop">↑</button>
+
+    <script>
+        const backToTop = document.getElementById("backToTop");
+        window.addEventListener("scroll", () => {
+            backToTop.style.display = window.scrollY > 5 ? "block" : "none";
+        });
+        backToTop.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+</body>
+
+</html>

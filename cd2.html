@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Khóa học IELTS cấp tốc</title>
+    <link href='https://fonts.googleapis.com/css?family=Marko+One' rel='stylesheet' type='text/css'>
+    <style>
+        /* Reset & cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+        h1,
+        h2,
+        h3 {
+            color: #00537a;
+        }
+
+        h1 {
+            font-weight: bold;
+            font-size: 2em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+        }
+
+        /* ===== Thanh chạy chữ ===== */
+        .infiniteslide_wrap {
+            width: 100%;
+            overflow: hidden;
+            background: white;
+            /* vàng nổi bật */
+            padding: 15px 0;
+            /* tăng khoảng cách */
+            display: flex;
+            align-items: center;
+            /* căn giữa chữ theo chiều dọc */
+        }
+
+        .slide-track {
+            display: flex;
+            animation: slide 15s linear infinite;
+        }
+
+        .infiniteslide {
+            padding-right: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #00537a;
+            padding: 10px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+        }
+
+        .logo span a {
+            color: #ffcc00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu li a {
+            color: #ffba42;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .menu li a:hover {
+            text-decoration: underline;
+        }
+
+        .cta {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cta:hover {
+            background-color: #ffdb4d;
+        }
+
+        /* Section màu vàng */
+        .yellow-section {
+            background-color: #ffcc00;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        figure img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            margin: auto;
+        }
+
+        figure figcaption {
+            text-align: center;
+            font-size: 14px;
+            color: gray;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* Bảng */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #333;
+            padding: 12px 20px;
+        }
+
+        table thead th {
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .GV td {
+            text-align: left;
+        }
+
+        .HP td,
+        .KG td {
+            text-align: center;
+        }
+
+        /* Form */
+        form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form label {
+            font-weight: bold;
+            display: block;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fbfbfb;
+        }
+
+        form input[type="submit"] {
+            width: 30%;
+            margin: 0 auto;
+            background-color: #00537a;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+        }
+
+        form span {
+            color: red;
+        }
+
+        /* Layout sidebar */
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr 260px;
+            gap: 20px;
+            padding: 28px 16px;
+        }
+
+        .sidebar-left,
+        .sidebar-right {
+            background: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #ddd;
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+        }
+
+        .sidebar-left ul {
+            list-style: none;
+        }
+
+        .sidebar-left ul li a {
+            text-decoration: none;
+            color: #00537a;
+        }
+
+        /* Footer */
+        footer {
+            background: #00537a;
+            color: #ddd;
+            padding: 40px 20px;
+        }
+
+        footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffba42;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-links ul,
+        .footer-contact p {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .footer-contact img {
+            width: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons img {
+            width: 32px;
+            transition: transform 0.3s;
+        }
+
+        .social-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #aaa;
+            margin-top: 20px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-left,
+            .sidebar-right {
+                position: relative;
+                top: 0;
+            }
+
+            form input[type="submit"] {
+                width: 50%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header chạy chữ -->
+    <div class="infiniteslide_wrap">
+        <div class="slide-track">
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo1.png" alt="Logo">
+            <span><a href="index.html">ZeZe English</a></span>
+        </div>
+        <ul class="menu">
+            <li><a href="course.html">Lịch học</a></li>
+            <li><a href="teacher.html">Giáo viên ZeZe</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+        </ul>
+        <a href="dangkythithu.html" class="cta">Đăng ký </a>
+
+    </header>
+
+
+    <!-- Header -->
+    <header class="blog-header">
+        <section class="yellow-section">
+            <h1>Blog ZEZE English</h1>
+            <h2><a href="#information">Đăng ký khoá học ngay hôm nay</a></h2>
+            <p>Thư viện kiến thức tiếng Anh: ngữ pháp, bí quyết luyện thi IELTS, SAT, tài liệu tự học chất lượng.</p>
+        </section>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar-left">
+            <h3>Tóm Tắt Nội Dung</h3>
+            <ul class="toc">
+                <li><a href="#intro">Giới thiệu chung</a></li>
+                <li><a href="#pricing">Thông tin chi tiết</a></li>
+                <li><a href="#details">Báo giá</a></li>
+                <li><a href="#faq">Lịch khai giảng</a></li>
+                <li><a href="#information">Thông tin tư vấn</a></li>
+            </ul>
+        </aside>
+
+        <main class="container"> <!--thêm vào để bao hàm lại ndung dễ sửa trong css-->
+
+            <section>
+                <h1>Khoá học IELTS cấp tốc trong 1,5 tháng – Rút ngắn 40% thời gian</h1>
+                <p>Bạn đang chạy đua với thời gian để đạt được band điểm IELTS mong muốn? Bạn cần một lộ trình học IELTS
+                    cấp tốc hiệu quả, chất lượng để phục vụ cho các mục tiêu quan trọng như xét tuyển đại học, hoàn
+                    thiện hồ sơ du học, tốt nghiệp hay đáp ứng yêu cầu công việc?
+                    Nếu bạn đang băn khoăn “học IELTS cấp tốc ở đâu” uy tín tại Hà Nội, thì Trung tâm Ngoại ngữ ZeZe
+                    chính là câu trả lời đáng tin cậy. Chúng tôi mang đến khóa học được thiết kế khoa học, dành riêng
+                    cho những ai cần đẩy nhanh tiến độ mà vẫn đảm bảo tiếp thu kiến thức toàn diện.
+                    Chương trình giúp bạn tiết kiệm đến 40% thời gian ôn luyện so với các khóa học tiêu chuẩn, chinh
+                    phục mỗi nấc thang band điểm chỉ trong khoảng 1.5 tháng.</p>
+                <figure><img src="images/BTnhom1_anh6.jpg">
+                    <figcaption>Khóa học IELTS - uy tín - chất lượng - cam kết đầu ra</figcaption>
+                </figure>
+                <h2>Tệp khách hàng phù hợp với khóa học IELTS cấp tốc tại ZeZe</h2>
+                <p>Để đảm bảo hiệu quả tối đa, khóa học IELTS cấp tốc tại ZeZe English phù hợp nhất với những học viên:.
+
+                <ul>
+                    <li><b>Có yêu cầu cấp bách về thời gian</b></li>
+                    Bạn cần gấp chứng chỉ IELTS trong khoảng 5 tuần (đối với lộ trình Fast Track FT01) hoặc 1.5 – 3
+                    tháng tới (đối với các lộ trình IB, II, IH cấp tốc) cho các mục tiêu cụ thể như: xét tuyển Đại học,
+                    hoàn thiện hồ sơ du học/định cư, đáp ứng chuẩn tốt nghiệp, hoặc yêu cầu công việc. Lộ trình này được
+                    tối ưu cho những ai không thể chờ đợi các khóa học dài hạn <br>
+                    <li><b>Sở hữu nền tảng Tiếng Anh tương đối vững</b></li>
+                    Khoá học IB, II, IH Cấp tốc: Yêu cầu tối thiểu 4.0 IELTS hoặc trình độ tương đương để bắt đầu. Khóa
+                    học sẽ tập trung vào việc nâng cao kỹ năng và chiến thuật dựa trên kiến thức nền bạn đã có.<br>
+                    Khóa học IELTS Fast Track (FT01): Dành cho học viên có đầu vào 6.0 IELTS (học viên 5.5 overall có
+                    thể học theo diện không cam kết đầu ra, tuy nhiên Writing và Speaking tối thiểu 5.0 mới học được),
+                    cần nâng cao band điểm gấp trong thời gian hè, mục tiêu đầu ra 7.0+. <br>
+                    <em><b>(Lưu ý:</b> Khóa học không phù hợp cho người mất gốc hoàn toàn hoặc mới bắt đầu làm quen với
+                        tiếng Anh/IELTS, vì sẽ không đủ thời gian để xây dựng lại kiến thức căn bản.) </em><br>
+                    <li><b>Sẵn sàng cam kết học tập với cường độ cao</b></li>
+                    Bạn phải xác định dành phần lớn thời gian và sự ưu tiên cho việc học IELTS trong suốt khóa học, bao
+                    gồm việc tham gia đầy đủ các buổi học và dành nhiều giờ tự học mỗi ngày để làm bài tập, ôn luyện.Nếu
+                    bạn đáp ứng các tiêu chí trên và sẵn sàng cho một hành trình ôn luyện IELTS cấp tốc đầy thử thách
+                    nhưng hiệu quả, Khóa học tại ECE chính là lựa chọn giúp bạn tăng tốc về đích! Hãy liên hệ ZeZe để
+                    được tư vấn và kiểm tra trình độ đầu vào chính xác nhé.<br>
+                </ul>
+                </p>
+            </section>
+
+
+            <section>
+                <h2>Tại sao nên chọn khóa học IELTS cấp tốc tại ZeZe</h2>
+                <ol>
+                    <li>Lộ trình tăng tốc vượt trội: Hoàn thành mục tiêu 1 band điểm chỉ trong ~1.5 tháng (IB, II, IH
+                        Cấp tốc), hoặc tăng 1 band điểm (từ 6.0 lên 7.0+) chỉ trong 5 tuần học với lộ trình Fast Track
+                        (FT01), tiết kiệm 40% thời gian, tối ưu cho người cần gấp chứng chỉ IELTS.</li>
+                    <li>Sĩ số vàng – Tương tác tối đa: Mỗi lớp chỉ tối đa 15 học viên đối với các khóa IB, II, IH Cấp
+                        tốc. Riêng lớp Fast Track (FT01) có sĩ số siêu nhỏ, chỉ nhận tối đa 10 học viên, giúp giáo viên
+                        dễ dàng quan tâm sát sao, đưa ra phản hồi chi tiết và hỗ trợ cá nhân hóa tốt hơn.</li>
+                    <li>Chương trình chất lượng, không rút gọn: Bạn được học đầy đủ nội dung cốt lõi theo chuẩn chương
+                        trình IB, II, IH thành công của ECE, sử dụng giáo trình uy tín, không cắt xén kiến thức.</li>
+                    <li>Cam kết đầu ra rõ ràng: ZeZe tự tin cam kết đầu ra bằng văn bản (học viên được đảm bảo quyền lợi
+                        học lại miễn phí nếu đáp ứng đầy đủ các điều kiện về chuyên cần và học tập theo quy định).</li>
+                    <li>Thực hành như thi thật: Miễn phí trải nghiệm phòng thi thử IELTS trên máy tính hiện đại, giúp
+                        bạn làm quen và tự tin hơn.</li>
+                </ol>
+                </p>
+            </section>
+
+
+            <section>
+                <h2>Chi tiết lộ trình các khóa học IELTS cấp tốc tại ZeZe English</h2>
+                <p>
+                    Chương trình học IELTS cấp tốc tại ZeZe được thiết kế dựa trên nền tảng vững chắc của các khóa học
+                    tiêu chuẩn, đảm bảo cung cấp đầy đủ kiến thức và kỹ năng cốt lõi nhưng với tiến độ nhanh hơn, phù
+                    hợp cho những ai cần bứt phá trong thời gian ngắn. Lộ trình bao gồm 3 cấp độ:
+                <figure>
+                    <img src="images/BTnhom1_anh4.jpg">
+                    <figcaption>Xây dựng lộ trình học IELTS cấp tốc tại ZeZe English</figcaption>
+                </figure>
+                <ol>
+                    <h3>
+                        <li>IELTS Basic cấp tốc (IB cấp tốc 4.0 – 5.0 IELTS Overall)</li>
+                    </h3>
+                    <ul style="list-style-type:disc;">
+                        <li><b>Mục tiêu đầu ra:</b>5.0 IELTS Overall (Từ đầu vào 4.0)</li>
+                        <li><b>Thời lượng:</b>~1.5 tháng (Đảm bảo tổng thời lượng học và kiểm tra tương đương 60 giờ
+                            theo chuẩn ZeZe, được tăng tốc về tiến độ)</li>
+                        <li><b>Kết quả học viên đạt được:</b></li>
+                        <ul style="list-style-type: circle;">
+                            <li>Đưa ra các câu trả lời ở mức ~5.0 với các câu Speaking thuộc 3 chủ đề lớn đã học.</li>
+                            <li>Sử dụng tương đối chính xác các cấu trúc ngữ pháp nâng cao trong văn nói.</li>
+                            <li>Giải quyết các dạng bài cơ bản trong IELTS Reading & Listening, đạt mục tiêu 15-20/40
+                                câu đúng.</li>
+                        </ul>
+                    </ul>
+
+                    <h3>
+                        <li> IELTS Intermediate cấp tốc (II cấp tốc 5.0 – 6.0 IELTS Overall)</li>
+                    </h3>
+                    <ul style="list-style-type:disc;">
+                        <li><b>Mục tiêu đầu ra:</b> 6.0 IELTS Overall (Từ đầu vào 5.0)</li>
+                        <li><b>Thời lượng:</b>~1.5 tháng (Đảm bảo tổng thời lượng học và kiểm tra tương đương 60 giờ
+                            theo chuẩn ZeZe, được tăng tốc về tiến độ)</li>
+                        <li><b>Kết quả học viên đạt được:</b></li>
+                        <ul style="list-style-type: circle;">
+                            <li>Đưa ra các câu trả lời ở mức 5.5-6.0 với các câu Speaking thuộc các chủ đề đã học, phát
+                                âm rõ ràng và tự nhiên hơn.</li>
+                            <li>Sử dụng hiệu quả các kỹ thuật phát âm nâng cao.</li>
+                            <li>Giải quyết tốt hơn các dạng bài trong IELTS Reading & Listening, đạt mục tiêu 20-25/40
+                                câu đúng.</li>
+                            <li>Viết tốt các dạng bài IELTS Writing Task 1 (Biểu đồ, Quy trình, Bản đồ)</li>
+                        </ul>
+                    </ul>
+                    <h3>
+                        <li>IELTS Hi-Intermediate cấp tốc (IH cấp tốc 6.0 – 6.5+ IELTS Overall):</li>
+                    </h3>
+                    <ul style="list-style-type:disc;">
+                        <li><b>Mục tiêu đầu ra:</b> 6.5+ IELTS Overall (Từ đầu vào 6.0)</li>
+                        <li><b>Thời lượng:</b>~1.5 tháng (Đảm bảo tổng thời lượng học và kiểm tra tương đương 60 giờ
+                            theo chuẩn ZeZe, được tăng tốc về tiến độ)</li>
+                        <li><b>Kết quả học viên đạt được:</b></li>
+                        <ul style="list-style-type: circle;">
+                            <li>Đưa ra các câu trả lời ở mức 6.0-6.5+ với các câu Speaking thuộc nhiều chủ đề đa dạng,
+                                sử dụng linh hoạt các cấu trúc ngữ pháp cao cấp.</li>
+                            <li>Giải quyết hiệu quả các dạng bài khó trong IELTS Reading & Listening, đạt mục tiêu
+                                25-30/40 câu đúng</li>
+                            <li>Viết tốt và hiệu quả các dạng bài IELTS Writing Task 1 dưới áp lực thời gian.</li>
+                            <li>Viết tốt bài văn Task 2 có cấu trúc chặt chẽ, lập luận logic, biết cách nâng cấp câu văn
+                                bằng ngữ pháp và từ vựng nâng cao.</li>
+                        </ul>
+                </ol>
+                Khóa học IELTS cam kết đầu ra là hình thức luyện thi mà trung tâm hoặc tổ chức sẽ đảm bảo học viên đạt
+                được điểm IELTS nhất định sau khi kết thúc khóa học. Nếu không đạt, học viên thường được học lại miễn
+                phí cho đến khi đạt được mục tiêu.
+            </section>
+
+
+            <section>
+
+
+                <h2>Thông tin lịch học và học phí khóa IELTS cấp tốc tại ZeZe English </h2>
+                <h3>Cập nhật học phí các khóa IELTS tại ZeZe English 2025</h3>
+                <table class="HP">
+                    <thead> <!--đầu bảng-->
+                        <tr>
+                            <th>Khóa học</th> <!--cột-->
+                            <th>Học phí</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody> <!--nội dung bảng-->
+                        <tr>
+                            <td>IELTS Basic cấp tốc</td> <!--hàng-->
+                            <td>10.490.000</td>
+                        </tr>
+                        <tr>
+                            <td>IELTS Intermediate Cấp Tốc</td> <!--hàng-->
+                            <td>11.490.000</td>
+                        </tr>
+                        <tr>
+                            <td>Hi-Intermediate Cấp Tốc</td> <!--hàng-->
+                            <td>12.190.000</td>
+                        </tr>
+                        <tr>
+                            <td>IELTS Fast Track (FT01)</td> <!--hàng-->
+                            <td>21.500.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><em>Ưu đãi đặc biệt cho FT01: Đóng học phí trước ngày 20/10/2025, ưu đãi còn 20.000.000 VNĐ. (Không
+                        áp dụng cộng gộp với các ưu đãi khác).</em>
+                <ul>Học phí trên đã bao gồm:
+                    <li> Toàn bộ giáo trình độc quyền được biên soạn bởi đội ngũ học thuật ZeZe.</li>
+                    <li> Tài liệu học tập bổ trợ, bài tập thực hành đa dạng.</li>
+                    <li>Các bài kiểm tra đánh giá năng lực định kỳ trong suốt khóa học.</li>
+                    <li>Đặc biệt: Miễn phí tham gia Thi thử IELTS trên máy tính tại phòng Lab hiện đại của ZeZe, mô
+                        phỏng 100% kỳ thi thật.</li>
+                </ul>
+                </p>
+
+            </section>
+
+
+            <section>
+                <h2>Câu hỏi thường gặp</h2>
+                <ul>
+                    <li>
+                        <h3>Khóa học IELTS cấp tốc khác gì khóa IELTS cơ bản?</h3>
+                    </li>
+                    Trả lời: Khác biệt chính là <b>tốc độ và cường độ</b>. Khóa cấp tốc nhanh hơn (~1.5 tháng/level),
+                    học nhiều buổi hơn trong tuần, sĩ số nhỏ hơn (max 15). Chất lượng nội dung và giáo viên vẫn đảm bảo
+                    tương đương.
+                    <li>
+                        <h3>Học viên bị mất gốc tham gia khoá cấp tốc tại ECE có thể đạt 6.5 IELTS trong 1 tháng hay
+                            không?</h3>
+                    </li>
+                    Trả lời: Để học viên mất gốc tiếng Anh đạt tới trình độ 6.5 IELTS sau 1 tháng là điều không thể. Học
+                    IELTS nói riêng và học tiếng Anh nói chung là một quá trình tích luỹ kiến thức lâu dài (cả 4 kỹ
+                    năng: nghe, nói, đọc và viết). Nếu mất gốc tiếng Anh, học viên thường chỉ đạt được mốc 3.0 – 4.0
+                    IELTS sau 1,5 tháng.
+                    <li>
+                        <h3>ZeZe có cam kết đầu ra cho khóa cấp tốc không?</h3>
+                    </li>
+                    Trả lời: CÓ. ZeZe áp dụng chính sách cam kết đầu ra bằng văn bản rõ ràng, bạn sẽ được học lại miễn
+                    phí nếu đáp ứng đủ điều kiện chuyên cần và học tập mà không đạt mục tiêu.
+                    <li>
+                        <h3>Học IELTS cấp tốc trong 1 tháng có đủ không?</h3>
+                    </li>
+                    Trả lời: Không. Tại ZeZe, 1 tháng là không đủ để hoàn thành hiệu quả toàn bộ chương trình chuyên sâu
+                    của một level. Thời gian tối thiểu cho mỗi khóa học luyện thi IELTS cấp tốc là khoảng 1.5 tháng.
+                    <li>
+                        <h3>Học IELTS cấp tốc 3 tháng tại ZeZe có thể tăng tối đa bao nhiêu band điểm?</h3>
+                    </li>
+                    Trả lời: Với 3 tháng, bạn có thể tham gia liên tiếp 2 level (ví dụ IB Cấp Tốc rồi đến II Cấp Tốc).
+                    Nếu nỗ lực và tiếp thu tốt, bạn có tiềm năng tăng tối đa 2 band điểm. Tuy nhiên, kết quả này phụ
+                    thuộc hoàn toàn vào sự tiến bộ và cam kết của bạn trong suốt quá trình học.
+                    <li>
+                        <h3>Lượng bài tập và thời gian tự học có nhiều không?</h3>
+                    </li>
+                    Trả lời: Có, lượng bài tập và thời gian tự học của khoá này sẽ nhiều hơn đáng kể so với khóa IELTS
+                    thông thường. Đây là yếu tố bắt buộc để đảm bảo hiệu quả học tập trong thời gian ngắn.
+                </ul>
+            </section>
+
+
+            <section>
+                <p>Bạn có thể liên hệ ngay với ZeZe hoặc điền thông tin theo form dưới đây, chúng tôi sẽ liên hệ để tư
+                    vấn và sắp xếp lịch học hợp lý cho bạn.</p>
+
+
+                <form class="thong_tin_lien_he">
+                    <div class="form-row"> <!--nhóm ô nhập thành 1 hàng-->
+                        <label for="fullname">Họ và tên<span>*</span></label>
+                        <!--span đánh dấu đỏ bắt buộc nhập,label dán nhãn cho input-->
+                        <input type="text" id="fullname" name="fullname" placeholder="Họ và tên" required>
+                    </div>
+
+
+                    <div class="form-row">
+                        <label for="Birthday">Năm sinh<span>*</span></label>
+                        <input type="text" id="Birthday" name="Birthday" placeholder="Năm sinh" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="Telephone">Số điện thoại<span>*</span></label>
+                        <input type="tel" id="Telephone" name="Telephone" placeholder="Số điện thoại" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="Email">Email</label>
+                        <input type="email" id="Email" name="Email" placeholder="Email">
+                    </div>
+                    <div class="form-row">
+                        <label for="khoahoc">Khóa học quan tâm<span>*</span></label>
+                        <select id="khoahoc" name="khoahoc" required>
+                            <option value="">---</option>
+                            <option value="Ielts1">IELTS cơ bản</option>
+                            <option value="Ielts2">IELTS cấp tốc</option>
+                            <option value="Sat">SAT</option>
+                            <option value="PhatAm">Phát âm</option>
+                            <option value="nguphap">Ngữ pháp</option>
+                        </select>
+                    </div>
+                    <p> <input type="submit" value="Gửi yêu cầu tư vấn">
+                    </p>
+                </form>
+
+        </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="https://instagram.com"><img src="images/instagram.png" alt="Instagram"></a>
+                    <a href="https://twitter.com"><img src="images/twitter.png" alt="Twitter"></a>
+                </div>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Khóa học</h4>
+                <ul>
+                    <li><a href="cd1.html">IELTS cơ bản</a></li>
+                    <li><a href="cd2.html">IELTS cấp tốc</a></li>
+                    <li><a href="cd3.html">SAT</a></li>
+                    <li><a href="cd4.html">Phát âm</a></li>
+                    <li><a href="cd5.html">Ngữ pháp</a></li>
+                </ul>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Các cơ sở</h4>
+                <ul>
+                    <li><strong>Cơ sở 1:</strong> Trần Duy Hưng, Hà Nội</li>
+                    <li><strong>Cơ sở 2:</strong> Hoàng Minh Giám, Hà Nội</li>
+                    <li><strong>Cơ sở 3:</strong> Nguyễn Khánh Toàn, Hà Nội</li>
+                </ul>
+            </div>
+            <div class="footer-section footer-contact">
+                <h4>Công ty chúng tôi</h4>
+                <p><img src="images/gps.png" alt="Địa chỉ"> Hà Nội (Trụ sở)</p>
+                <p><img src="images/mail.png" alt="Email"> info@zeze.edu.vn</p>
+                <p><img src="images/telephone.png" alt="Điện thoại"> 0982.166.634</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 ZeZe English - All rights reserved
+        </div>
+    </footer>
+</body>
+
+</html>

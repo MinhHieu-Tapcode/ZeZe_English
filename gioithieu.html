@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu ZeZe English</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #fff;
+            margin: 0;
+        }
+
+        /* Header / Footer giữ nguyên từ trang chính */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #00537a;
+            padding: 10px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+        }
+
+        .logo span a {
+            color: #ffcc00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu li a {
+            color: #ffba42;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .menu li a:hover {
+            text-decoration: underline;
+        }
+
+        .cta {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cta:hover {
+            background-color: #ffdb4d;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: #00537a;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .image-row {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .image-row img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #00537a;
+            color: #ddd;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffba42;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-links ul,
+        .footer-contact p {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 6px 0;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #ddd;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        .footer-contact img {
+            width: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons img {
+            width: 32px;
+            transition: transform 0.3s;
+        }
+
+        .social-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #aaa;
+            margin-top: 20px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .image-row img {
+                width: 100%;
+                height: auto;
+            }
+
+            .menu {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* ===== Thanh chạy chữ ===== */
+        .infiniteslide_wrap {
+            width: 100%;
+            overflow: hidden;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 10px 0;
+            white-space: nowrap;
+        }
+
+        .slide-track {
+            display: inline-block;
+            animation: slide 10s linear infinite;
+        }
+
+        .infiniteslide {
+            display: inline-block;
+            padding-right: 50px;
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <!-- Header chạy chữ -->
+    <div class="infiniteslide_wrap">
+        <div class="slide-track">
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo1.png" alt="Logo">
+            <span><a href="index.html">ZeZe English</a></span>
+        </div>
+        <ul class="menu">
+            <li><a href="course.html">Lịch học</a></li>
+            <li><a href="teacher.html">Giáo viên ZeZe</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+        </ul>
+        <a href="dangkythithu.html" class="cta">Đăng ký </a>
+
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1>Giới thiệu Trung tâm Tiếng Anh ZeZe</h1>
+        <p>ZeZe English là trung tâm <strong>tiếng Anh uy tín</strong>, đồng hành cùng học viên từ cơ bản đến nâng cao.
+            Chúng tôi tự hào mang đến môi trường học tập <em>năng động, thân thiện và hiện đại</em>, giúp học viên phát
+            triển kỹ năng giao tiếp, luyện thi IELTS/SAT, và nâng cao khả năng tiếng Anh phục vụ công việc.</p>
+
+        <div class="image-row">
+            <img src="images/center1.jpg" alt="Phòng học ZeZe 1">
+            <img src="images/center2.jpg" alt="Phòng học ZeZe 2">
+            <img src="images/center3.jpg" alt="Phòng học ZeZe 3">
+        </div>
+
+        <h2>Sứ mệnh của ZeZe English</h2>
+        <p><strong>ZeZe English</strong> cam kết mang đến cho học viên một lộ trình học tập hiệu quả, giúp <em>tăng
+                cường kỹ năng tiếng Anh một cách tự tin và bền vững</em>. Chúng tôi không chỉ dạy kiến thức mà còn
+            <strong>truyền cảm hứng học tập</strong>, phát triển khả năng giao tiếp và kỹ năng mềm cho mọi lứa tuổi.
+        </p>
+
+        <h2>Đội ngũ giảng viên</h2>
+        <p>Đội ngũ giảng viên tại ZeZe English là những <strong>chuyên gia giàu kinh nghiệm</strong>, <em>tận tâm và
+                nhiệt huyết</em>. Họ luôn đồng hành, hướng dẫn và hỗ trợ học viên đạt được mục tiêu học tập của mình, từ
+            giao tiếp hàng ngày đến luyện thi quốc tế.</p>
+
+        <div class="image-row">
+            <img src="images/teachers1.jpg" alt="Giảng viên ZeZe 1">
+            <img src="images/teachers2.jpg" alt="Giảng viên ZeZe 2">
+        </div>
+
+        <h2>Cơ sở vật chất hiện đại</h2>
+        <p>Phòng học tại ZeZe English được trang bị đầy đủ thiết bị, từ <strong>bảng thông minh, máy chiếu, đến phòng
+                thí nghiệm ngôn ngữ</strong>, tạo điều kiện tốt nhất để học viên học tập hiệu quả và thoải mái.</p>
+
+        <div class="image-row">
+            <img src="images/facility1.jpg" alt="Phòng học hiện đại">
+            <img src="images/facility2.jpg" alt="Thiết bị học tập">
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <!-- Follow Us -->
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="https://instagram.com"><img src="images/instagram.png" alt="Instagram"></a>
+                    <a href="https://twitter.com"><img src="images/twitter.png" alt="Twitter"></a>
+                </div>
+            </div>
+
+            <!-- Khóa học -->
+            <div class="footer-section footer-links">
+                <h4>Khóa học</h4>
+                <ul>
+                    <li><a href="cd1.html">IELTS cơ bản</a></li>
+                    <li><a href="cd2.html">IELTS cấp tốc</a></li>
+                    <li><a href="cd3.html">SAT</a></li>
+                    <li><a href="cd4.html">Phát âm</a></li>
+                    <li><a href="cd5.html">Ngữ pháp</a></li>
+                </ul>
+            </div>
+
+            <!-- Các cơ sở -->
+            <div class="footer-section footer-links">
+                <h4>Các cơ sở</h4>
+                <ul>
+                    <li><strong>Cơ sở 1:</strong> Trần Duy Hưng, Hà Nội</li>
+                    <li><strong>Cơ sở 2:</strong> Hoàng Minh Giám, Hà Nội</li>
+                    <li><strong>Cơ sở 3:</strong> Nguyễn Khánh Toàn, Hà Nội</li>
+                </ul>
+            </div>
+
+            <!-- Liên hệ -->
+            <div class="footer-section footer-contact">
+                <h4>Công ty chúng tôi</h4>
+                <p><img src="images/gps.png" alt="Địa chỉ"> Hà Nội (Trụ sở)</p>
+                <p><img src="images/mail.png" alt="Email"> info@zeze.edu.vn</p>
+                <p><img src="images/telephone.png" alt="Điện thoại"> 0982.166.634</p>
+            </div>
+        </div>
+
+        <!-- Footer bottom -->
+        <div class="footer-bottom">
+            © 2025 ZeZe English - All rights reserved
+        </div>
+    </footer>
+
+
+</body>
+
+</html>

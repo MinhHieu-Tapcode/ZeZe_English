@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Khóa học phát âm</title>
+    <link href='https://fonts.googleapis.com/css?family=Marko+One' rel='stylesheet' type='text/css'>
+    <style>
+        /* Reset & cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+        h1,
+        h2,
+        h3 {
+            color: #00537a;
+        }
+
+        h1 {
+            font-weight: bold;
+            font-size: 2em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+        }
+
+        /* ===== Thanh chạy chữ ===== */
+        .infiniteslide_wrap {
+            width: 100%;
+            overflow: hidden;
+            background: white;
+            /* vàng nổi bật */
+            padding: 15px 0;
+            /* tăng khoảng cách */
+            display: flex;
+            align-items: center;
+            /* căn giữa chữ theo chiều dọc */
+        }
+
+        .slide-track {
+            display: flex;
+            animation: slide 15s linear infinite;
+        }
+
+        .infiniteslide {
+            padding-right: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #00537a;
+            padding: 10px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+        }
+
+        .logo span a {
+            color: #ffcc00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu li a {
+            color: #ffba42;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .menu li a:hover {
+            text-decoration: underline;
+        }
+
+        .cta {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cta:hover {
+            background-color: #ffdb4d;
+        }
+
+        /* Section màu vàng */
+        .yellow-section {
+            background-color: #ffcc00;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        figure img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            margin: auto;
+        }
+
+        figure figcaption {
+            text-align: center;
+            font-size: 14px;
+            color: gray;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* Bảng */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #333;
+            padding: 12px 20px;
+        }
+
+        table thead th {
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .GV td {
+            text-align: left;
+        }
+
+        .HP td,
+        .KG td {
+            text-align: center;
+        }
+
+        /* Form */
+        form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form label {
+            font-weight: bold;
+            display: block;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fbfbfb;
+        }
+
+        form input[type="submit"] {
+            width: 30%;
+            margin: 0 auto;
+            background-color: #00537a;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+        }
+
+        form span {
+            color: red;
+        }
+
+        /* Layout sidebar */
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr 260px;
+            gap: 20px;
+            padding: 28px 16px;
+        }
+
+        .sidebar-left,
+        .sidebar-right {
+            background: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #ddd;
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+        }
+
+        .sidebar-left ul {
+            list-style: none;
+        }
+
+        .sidebar-left ul li a {
+            text-decoration: none;
+            color: #00537a;
+        }
+
+        /* Footer */
+        footer {
+            background: #00537a;
+            color: #ddd;
+            padding: 40px 20px;
+        }
+
+        footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffba42;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-links ul,
+        .footer-contact p {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .footer-contact img {
+            width: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons img {
+            width: 32px;
+            transition: transform 0.3s;
+        }
+
+        .social-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #aaa;
+            margin-top: 20px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-left,
+            .sidebar-right {
+                position: relative;
+                top: 0;
+            }
+
+            form input[type="submit"] {
+                width: 50%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header chạy chữ -->
+    <div class="infiniteslide_wrap">
+        <div class="slide-track">
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo1.png" alt="Logo">
+            <span><a href="index.html">ZeZe English</a></span>
+        </div>
+        <ul class="menu">
+            <li><a href="course.html">Lịch học</a></li>
+            <li><a href="teacher.html">Giáo viên ZeZe</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+        </ul>
+        <a href="dangkythithu.html" class="cta">Đăng ký </a>
+
+    </header>
+
+
+    <!-- Header -->
+    <header class="blog-header">
+        <section class="yellow-section">
+            <h1>Blog ZEZE English</h1>
+            <h2><a href="#information">Đăng ký khoá học ngay hôm nay</a></h2>
+            <p>Thư viện kiến thức tiếng Anh: ngữ pháp, bí quyết luyện thi IELTS, SAT, tài liệu tự học chất lượng.</p>
+        </section>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar-left">
+            <h3>Tóm Tắt Nội Dung</h3>
+            <ul class="toc">
+                <li><a href="#intro">Giới thiệu chung</a></li>
+                <li><a href="#pricing">Thông tin chi tiết</a></li>
+                <li><a href="#details">Báo giá</a></li>
+                <li><a href="#faq">Lịch khai giảng</a></li>
+                <li><a href="#information">Thông tin tư vấn</a></li>
+            </ul>
+        </aside>
+
+
+        <main class="article" id="main" role="main">
+            <h1 id="intro">Khóa học ngữ pháp tiếng Anh ứng dụng (Grammar in Use)</h1>
+
+            <p>Ngữ pháp tiếng Anh chính là xương sống của ngôn ngữ. Việc nắm giữ ngữ pháp không chỉ giúp
+                bạn giao tiếp
+                rõ ràng, chính xác, tự tin hơn mà còn là yếu tố then chốt để đạt điểm cao trong các bài
+                chứng chỉ và trong
+                các bài kiểm tra trên trường cũng như là các kỳ thi chuyển cấp quan trọng.</p>
+            <p> Tuy nhiên, nhiều học viên vẫn cảm thấy ngữ pháp là một "mớ bòng bong" khó nhằn, dễ gây
+                nhầm lẫn và khó áp
+                dụng vào thực tế. Thấu hiểu điều đó, ZEZE English đã thiết kế bộ đôi khóa học Grammar In
+                Use - Ngữ pháp Ứng dụng
+                nhằm hệ thống hóa kiến thức một cách bài bản, dễ hiểu và tập trung vào khả năng vận
+                dụng thực tế.</p>
+
+            <figure>
+                <img src="images/nguphap.png" alt="Khóa học ngu phap">
+                <figcaption>
+                    Sách ngữ pháp độc quyền tại ZeZe English
+                </figcaption>
+            </figure>
+
+            <p><strong>Tại sao nên chọn khóa học ngữ pháp "Grammar in Use" tại ZEZE?</strong>
+            <ol>
+                <li><strong>Hệ thống kiến thức bài bản</strong>: đi từ gốc rễ đến nâng cao, bao quát các
+                    chủ điểm ngữ pháp trọng yếu trong chương trinh
+                    tiếng Anh phổ thông tại Việt Nam và cần thiết cho các kỳ thi.</li>
+                <li><strong>Tập trung vào ứng dụng</strong>: Đúng như tên gọi "Grammar In Use", khóa học này
+                    không chỉ dạy lý thuyết suông mà còn chú trọng
+                    vào thực hành qua các dạng bài tập đa dạng, giúp học viên hiểu sâu và vận dụng thành
+                    thạo.</li>
+                <li><strong>Nền tảng vững chắc cho các kỳ thi quốc tế</strong>: Khóa học cung cấp kiến thức
+                    ngữ pháp cốt lõi, là bước đệm không thể thiếu cho
+                    quá trình ôn luyện các chứng chỉ IELTS, TOEFL, VSTEP,... </li>
+                <li><strong>Lộ trình rõ ràng:</strong>Với 2 cấp độ cơ bản- Grammar basic và trung cấp và
+                    Grammar Imtermediate. Học viên có thể lựa chọn khóa học
+                    phù hợp với trình độ hiện tại và mục tiêu của mình.</li>
+                <li><strong>Đội ngũ giáo viên giàu kinh nghiệm:</strong> Giáo viên tại ZEZE không chỉ vững
+                    chuyên môn mà còn có phương pháp sư phạm hiệu quả, giúp
+                    học viên tiếp thu kiến thức dễ dàng.</li>
+            </ol>
+
+            <h2 id="pricing">Báo giá khóa học ngữ pháp tiếng Anh mới nhất tại ZEZE</h2>
+            <p>Giá bán lẻ khóa ngữ pháp (đơn vị tính: VND)
+            <table class="HP">
+                <thead>
+                    <tr>
+                        <th>Tên Khóa</th>
+                        <th>Học phí theo giờ</th>
+                        <th>Số buổi học</th>
+                        <th>Tổng giờ học</th>
+                        <th>Học phí khóa</th>
+                    </tr>
+                    <tr>
+                        <td>Grammar Basic</td>
+                        <td>130.000</td>
+                        <td>10</td>
+                        <td>20</td>
+                        <td>2.600.000</td>
+                    </tr>
+                    <tr>
+                        <td>Grammar Inter</td>
+                        <td>150.000</td>
+                        <td>10</td>
+                        <td>20</td>
+                        <td>3.000.000</td>
+                    </tr>
+                </thead>
+            </table>
+            </p>
+
+            <p>Giá bán khóa tiếng anh nền tảng (Khóa học phát âm + Ngữ pháp Basic)(Đơn vị tính:VND)
+            <table class="HP">
+                <thead>
+                    <tr>
+                        <th>Tên Khóa</th>
+                        <th>Học phí theo giờ</th>
+                        <th>Số buổi học</th>
+                        <th>Tổng giờ học</th>
+                        <th>Học phí khóa</th>
+                    </tr>
+                    <tr>
+                        <td>Khóa tiếng Anh nền tảng</td>
+                        <td>117.000</td>
+                        <td>15</td>
+                        <td>30</td>
+                        <td>3.500.000</td>
+                    </tr>
+                </thead>
+            </table>
+            </p>
+
+            <p>
+            <ul>
+                <li>Khóa học này dành cho các bạn học sinh cuối cấp 1 lớp 4-5 cần nền tảng kiến thức
+                    vững chắc để chuyển cấp.</li>
+                <li>Học sinh đầu cấp 2 lớp 6, 7 hổng kiến thức ngữ pháp, ngữ âm cần cải thiện điểm số
+                    trên trường.</li>
+                <li>Các bạn học sinh mất gốc cần lấy lại nền tảng để tham gia các chương trình học nâng
+                    cao cho các kỳ thi như IELTS, TOEFL.</li>
+            </ul>
+            </p>
+
+            <h2 id="details">Thông tin chi tiết khóa học ngữ pháp tại ZEZE</h2>
+            <p>
+            <ol>
+                <li><strong>Grammar in Use-Basic: Xây dựng nền tảng ngữ pháp vững chắc.</strong></li>
+                <p>
+                <ul>
+                    <li><i>Đối tượng:</i> Khóa này đặc biệt dành cho các bạn đang ở trình độ tiếng anh cơ
+                        bản, mất gốc, các bạn học sinh các cấp cần củng cố
+                        ngữ pháp tiếng anh để phục vụ công việc học tập trên trường.</li>
+                    <li><i>Mục tiêu khóa học:</i>hệ thống hóa và nắm vững các chủ điểm ngữ pháp tiếng anh
+                        căn bản, cải thiện điểm số và tạo nền tảng vững chắc
+                        cho việc học tiếng anh nâng cao tiến vào luyện thi chứng chỉ.</li>
+                    <li><i>Nội dung khóa học</i>: Khóa học bao quát các kiến thức nền tảng quan trọng và
+                        từ loại, các thì trong tiếng anh, Cụm danh từ, danh từ
+                        hạn định, sự hòa hợp giữa chủ ngữ và vị ngữ,... </li>
+                    <li><i>Kết quả đạt được sau khóa học:</i>học viên nắm vững 40 hạng mục ngữ pháp căn
+                        bản thường gặp trong chương trình phổ thông, có thể viết
+                        lách và sử dụng văn viết một cách thành thạo, đồng thời đạt được điểm kiểm tra,
+                        thi khảo sát cao ở trên trường.</li>
+                </ul>
+                </p>
+                <li><strong>Grammar in Use - Intermediate: Bứt phá với ngữ pháp nâng cao.</strong></li>
+                <p>
+                <ul>
+                    <li><i>Đối tượng học:</i>Đang ở trình độ tiếng anh trung cấp, công việc sử dụng văn viết
+                        thường xuyên.</li>
+                    <li><i>Mục tiêu khóa học:</i>ôn tập, hệ thống hóa kiến thức phổ thông, nâng cao khả năng
+                        sử dụng kinh hoạt và chính xác của các cấu trúc ngữ
+                        pháp nâng cao để phục vụ cho những bài thi chuyên môn và chứng chỉ tiếng anh.</li>
+                    <li><i>Nội dung chính:</i> Khóa học tập trung vào các cấu trúc nâng cao và phức tạp hơn
+                        so với khóa Grammar Basic</li>
+                    <li><i>Kết quả đạt được:</i>Học viên sẽ có kỹ năng đoc hiểu và viết lách chuyên môn,
+                        trình độ cao hơn.</li>
+                </ul>
+                </p>
+            </ol>
+            </p>
+
+            <h2 id="faq">FAQ</h2>
+            <details>
+                <summary>Ai là người giảng dạy các khóa học ngữ pháp này?</summary>
+                <p>Hiện tại, khóa học ngữ pháp "Grammar In Use" tại ZEZE được phụ trách chính
+                    bởi thầy Hoàng Minh Hiếu. Thầy sở hữu bằng Thạc sỹ Ngôn ngữ học Ứng dụng từ đại học
+                    Ngoại Ngữ - ĐHQGHN, cùng chứng chỉ VSTEP C1 và chứng chỉ nghiệp vụ
+                    sư phạm. Cùng đội ngũ các thầy cô dày dặn kinh nghiệm với chứng chỉ và các giấy tham
+                    chiếu minh bạch và chất lượng.</p>
+            </details>
+            <details>
+                <summary>Khóa học này có thực sự giúp cải thiện điểm số và việc học tiếng Anh cho học viên không?
+                </summary>
+                <p>Nội dung bám sát chương trình phổ
+                    thông và tập trung vào các dạng bài thi thực tế giúp các bạn học viên tự tin hơn và
+                    cải thiện trình độ ngữ pháp.</p>
+            </details>
+            <details>
+                <summary>Khóa học này có giúp ích cho việc học IELTS và các khóa học khác tại ZEZE hay
+                    không?</summary>
+                <p>Rất nhiều, ngữ pháp là nền tảng của mọi
+                    kỹ năng. Việc nắm vững ngữ pháp từ khóa GR.B và GR.I sẽ hiups bạn cải thiện các kỹ
+                    năng đặc biệt như nghe, đọc, nói, viết và nó sẽ trực tiếp bổ trợ cho việc
+                    học chứng chỉ và các khóa học bổ trợ tại ZEZE</p>
+            </details>
+            <details>
+                <summary>Có khuyến mại gì với khóa học dành cho HSSV không?</summary>
+                <p>Ưu đãi đặc biệt <strong>GIẢM 30%</strong> cho HSSV đăng ký theo
+                    nhóm từ 2 bạn trở lên.</p>
+            </details>
+            <h2 id="information">Thông tin tư vấn</h2>
+            <form class="thong_tin_lien_he">
+                <div class="form-row"> <!--nhóm ô nhập thành 1 hàng-->
+                    <label for="fullname">Họ và tên<span>*</span></label>
+                    <!--span đánh dấu đỏ bắt buộc nhập,label dán nhãn cho input-->
+                    <input type="text" id="fullname" name="fullname" placeholder="Họ và tên" required>
+                </div>
+
+
+                <div class="form-row">
+                    <label for="Birthday">Năm sinh<span>*</span></label>
+                    <input type="text" id="Birthday" name="Birthday" placeholder="Năm sinh" required>
+                </div>
+                <div class="form-row">
+                    <label for="Telephone">Số điện thoại<span>*</span></label>
+                    <input type="tel" id="Telephone" name="Telephone" placeholder="Số điện thoại" required>
+                </div>
+                <div class="form-row">
+                    <label for="Email">Email</label>
+                    <input type="email" id="Email" name="Email" placeholder="Email">
+                </div>
+                <div class="form-row">
+                    <label for="khoahoc">Khóa học quan tâm<span>*</span></label>
+                    <select id="khoahoc" name="khoahoc" required>
+                        <option value="">---</option>
+                        <option value="Ielts1">IELTS cơ bản</option>
+                        <option value="Ielts2">IELTS cấp tốc</option>
+                        <option value="Sat">SAT</option>
+                        <option value="PhatAm">Phát âm</option>
+                        <option value="nguphap">Ngữ pháp</option>
+                    </select>
+                </div>
+                <p> <input type="submit" value="Gửi yêu cầu tư vấn">
+                </p>
+            </form>
+        </main>
+
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="https://instagram.com"><img src="images/instagram.png" alt="Instagram"></a>
+                    <a href="https://twitter.com"><img src="images/twitter.png" alt="Twitter"></a>
+                </div>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Khóa học</h4>
+                <ul>
+                    <li><a href="cd1.html">IELTS cơ bản</a></li>
+                    <li><a href="cd2.html">IELTS cấp tốc</a></li>
+                    <li><a href="cd3.html">SAT</a></li>
+                    <li><a href="cd4.html">Phát âm</a></li>
+                    <li><a href="cd5.html">Ngữ pháp</a></li>
+                </ul>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Các cơ sở</h4>
+                <ul>
+                    <li><strong>Cơ sở 1:</strong> Trần Duy Hưng, Hà Nội</li>
+                    <li><strong>Cơ sở 2:</strong> Hoàng Minh Giám, Hà Nội</li>
+                    <li><strong>Cơ sở 3:</strong> Nguyễn Khánh Toàn, Hà Nội</li>
+                </ul>
+            </div>
+            <div class="footer-section footer-contact">
+                <h4>Công ty chúng tôi</h4>
+                <p><img src="images/gps.png" alt="Địa chỉ"> Hà Nội (Trụ sở)</p>
+                <p><img src="images/mail.png" alt="Email"> info@zeze.edu.vn</p>
+                <p><img src="images/telephone.png" alt="Điện thoại"> 0982.166.634</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 ZeZe English - All rights reserved
+        </div>
+    </footer>
+</body>
+
+</html>

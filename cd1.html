@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Khóa học IELTS cơ bản</title>
+    <link href='https://fonts.googleapis.com/css?family=Marko+One' rel='stylesheet' type='text/css'>
+    <style>
+        /* Reset & cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+        h1,
+        h2,
+        h3 {
+            color: #00537a;
+        }
+
+        h1 {
+            font-weight: bold;
+            font-size: 2em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+        }
+
+        /* ===== Thanh chạy chữ ===== */
+        .infiniteslide_wrap {
+            width: 100%;
+            overflow: hidden;
+            background: white;
+            /* vàng nổi bật */
+            padding: 15px 0;
+            /* tăng khoảng cách */
+            display: flex;
+            align-items: center;
+            /* căn giữa chữ theo chiều dọc */
+        }
+
+        .slide-track {
+            display: flex;
+            animation: slide 15s linear infinite;
+        }
+
+        .infiniteslide {
+            padding-right: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #00537a;
+            padding: 10px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+        }
+
+        .logo span a {
+            color: #ffcc00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu li a {
+            color: #ffba42;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .menu li a:hover {
+            text-decoration: underline;
+        }
+
+        .cta {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cta:hover {
+            background-color: #ffdb4d;
+        }
+
+        /* Section màu vàng */
+        .yellow-section {
+            background-color: #ffcc00;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        figure img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            margin: auto;
+        }
+
+        figure figcaption {
+            text-align: center;
+            font-size: 14px;
+            color: gray;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* Bảng */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #333;
+            padding: 12px 20px;
+        }
+
+        table thead th {
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .GV td {
+            text-align: left;
+        }
+
+        .HP td,
+        .KG td {
+            text-align: center;
+        }
+
+        /* Form */
+        form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form label {
+            font-weight: bold;
+            display: block;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fbfbfb;
+        }
+
+        form input[type="submit"] {
+            width: 30%;
+            margin: 0 auto;
+            background-color: #00537a;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+        }
+
+        form span {
+            color: red;
+        }
+
+        /* Layout sidebar */
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr 260px;
+            gap: 20px;
+            padding: 28px 16px;
+        }
+
+        .sidebar-left,
+        .sidebar-right {
+            background: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #ddd;
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+        }
+
+        .sidebar-left ul {
+            list-style: none;
+        }
+
+        .sidebar-left ul li a {
+            text-decoration: none;
+            color: #00537a;
+        }
+
+        /* Footer */
+        footer {
+            background: #00537a;
+            color: #ddd;
+            padding: 40px 20px;
+        }
+
+        footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffba42;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-links ul,
+        .footer-contact p {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .footer-contact img {
+            width: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons img {
+            width: 32px;
+            transition: transform 0.3s;
+        }
+
+        .social-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #aaa;
+            margin-top: 20px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-left,
+            .sidebar-right {
+                position: relative;
+                top: 0;
+            }
+
+            form input[type="submit"] {
+                width: 50%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header chạy chữ -->
+    <div class="infiniteslide_wrap">
+        <div class="slide-track">
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo1.png" alt="Logo">
+            <span><a href="index.html">ZeZe English</a></span>
+        </div>
+        <ul class="menu">
+            <li><a href="course.html">Lịch học</a></li>
+            <li><a href="teacher.html">Giáo viên ZeZe</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+        </ul>
+        <a href="dangkythithu.html" class="cta">Đăng ký </a>
+
+    </header>
+
+
+    <!-- Header -->
+    <header class="blog-header">
+        <section class="yellow-section">
+            <h1>Blog ZEZE English</h1>
+            <h2><a href="#information">Đăng ký khoá học ngay hôm nay</a></h2>
+            <p>Thư viện kiến thức tiếng Anh: ngữ pháp, bí quyết luyện thi IELTS, SAT, tài liệu tự học chất lượng.</p>
+        </section>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar-left">
+            <h3>Tóm Tắt Nội Dung</h3>
+            <ul class="toc">
+                <li><a href="#intro">Giới thiệu chung</a></li>
+                <li><a href="#pricing">Thông tin chi tiết</a></li>
+                <li><a href="#details">Báo giá</a></li>
+                <li><a href="#faq">Lịch khai giảng</a></li>
+                <li><a href="#information">Thông tin tư vấn</a></li>
+            </ul>
+        </aside>
+
+        <main>
+
+            <main class="container"> <!--thêm vào để bao hàm lại ndung dễ sửa trong css-->
+
+                <section>
+                    <h1>Khóa học IELTS cơ bản, luyện thi IELTS cam kết đầu ra</h1>
+                    <p>ZeZe English mang đến khóa học IELTS nền tảng toàn diện, tập trung phát triển đồng đều cả <b>4 kỹ
+                            năng: Nghe – Nói – Đọc – Viết.</b>
+                        Với lộ trình học được thiết kế <b>cá nhân hóa theo năng lực</b> từng học viên, khóa học giúp bạn
+                        nâng cao trình độ một cách vững chắc, cải thiện điểm số rõ rệt và tự tin chinh phục kỳ thi IELTS
+                        đầy thử thách</p>
+                    <h2>Khóa học IELTS cơ bản là gì?</h2>
+                    <p>IELTS (International English Language Testing System) là chứng chỉ tiếng Anh quốc tế uy tín, được
+                        công nhận rộng rãi trên toàn cầu, đánh giá toàn diện 4 kỹ năng: Nghe – Nói – Đọc – Viết.
+                        Tại Việt Nam, hơn 100 trường đại học và cơ sở giáo dục đã sử dụng điểm IELTS để quy đổi điểm
+                        tiếng Anh hoặc xét tuyển thẳng. Điều này khẳng định vai trò quan trọng của IELTS không chỉ trong
+                        học tập mà còn mở ra nhiều cơ hội nghề nghiệp và phát triển tương lai cho người học.</p>
+                    <figure><img src="images/BTnhom1_anh4.jpg">
+                        <figcaption>Nếu nền tảng của bạn chưa vững, hãy bắt đầu với khoá IELTS cơ bản</figcaption>
+                    </figure>
+                    <p>
+                        Khóa học IELTS cơ bản được thiết kế dành cho người mới bắt đầu hoặc có nền tảng tiếng Anh chưa
+                        vững, mong muốn làm quen với kỳ thi và xây dựng kiến thức nền chắc chắn.
+                        Khóa học tập trung vào:
+                    <ul>
+                        <li>Củng cố ngữ pháp cơ bản, từ vựng theo chủ đề quen thuộc</li>
+                        <li>Rèn luyện 4 kỹ năng Nghe – Nói – Đọc – Viết ở mức nền tảng.</li>
+                        <li>Làm quen với cấu trúc đề thi, các dạng câu hỏi thường gặp và môi trường thi.</li>
+                    </ul>
+                    Mục tiêu của khóa học là giúp học viên hiểu rõ về kỳ thi IELTS, tự tin tiếp cận bài thi mà không còn
+                    bỡ ngỡ, đồng thời đạt được band điểm khởi đầu làm tiền đề cho hành trình chinh phục mức điểm cao
+                    hơn.
+                    </p>
+                </section>
+                <section>
+                    <h2>Lộ trình học IELTS tại ZeZe English</h2>
+                    <figure>
+                        <img src="images/BTnhom1_anh4.jpg">
+                        <figcaption>Lộ trình học IELTS tại ZeZe English</figcaption>
+                    </figure>
+                    <p>
+                        Sau khi đã có nền tảng vững chắc từ chương trình học cơ bản (thường hướng tới band 3.0 – 5.0+
+                        Overall), hoặc nếu bạn đã có trình độ tiếng Anh nhất định, ZeZe English sẽ đồng hành cùng bạn
+                        qua các lộ trình học tiếp theo trên con đường chinh phục band điểm mơ ước.
+                        Lộ trình học IELTS tại ZeZe English được phân cấp rõ ràng, bám sát mục tiêu band điểm của học
+                        viên:
+                    <ul>
+                        <li><b>IELTS Foundation (0 – 4.0 Overall):</b> Giai đoạn xây dựng nền tảng sơ cấp và làm quen
+                            định dạng bài thi.</li>
+                        <li><b>IELTS Basic (4.0 – 5.0 Overall):</b> Phát triển các kỹ năng cơ bản, làm quen với các dạng
+                            bài phổ biến.</li>
+                        <li><b>IELTS Intermediate (5.0 – 6.0 Overall):</b> Nâng cao kỹ năng, mở rộng vốn từ, rèn luyện
+                            kỹ thuật làm bài cho các dạng phức tạp hơn.</li>
+                        <li><b>IELTS Hi-Intermediate (6.0 – 6.5+ Overall):</b> Tập trung vào việc sử dụng ngôn ngữ nâng
+                            cao và các chiến thuật bứt phá để đạt band điểm khá.</li>
+                        <li><b>IELTS Advanced (6.5 – 7.5+ Overall):</b> Chuyên sâu vào kỹ năng Viết và Nói, làm chủ dạng
+                            bài khó, tối ưu điểm số cho mục tiêu cao.</li>
+                        Lộ trình chi tiết cho từng cấp độ được thiết kế khoa học, tập trung vào phát triển toàn diện 4
+                        kỹ năng và trang bị chiến thuật làm bài hiệu quả, dựa trên kết quả bài kiểm tra đầu vào và mục
+                        tiêu cụ thể của bạn.
+                    </ul>
+                    <figure>
+                        <img src="images/BTnhom1_anh4.jpg">
+                        <figcaption>Lộ trình học IELTS tại ZeZe English</figcaption>
+                    </figure>
+                    </p>
+                </section>
+                <section>
+                    <h2>Đa dạng dịch vụ khi học IELTS tại ZeZe English</h2>
+                    <p>
+                        Không chỉ là một trung tâm luyện thi, ZeZe English là người bạn đồng hành tận tâm, mang đến
+                        những lợi thế vượt trội giúp bạn tự tin hơn trong kỳ thi IELTS:
+                    <ul>
+                        <li><b>Phòng thi thử IELTS trên máy tính:</b> ZeZe English là một trong số các trung tâm tiếng
+                            Anh tiên phong đầu tư hệ thống phòng máy hiện đại, mô phỏng 100% giao diện và trải nghiệm
+                            thi thật trên máy tính – lợi thế cực kỳ quan trọng trong bối cảnh thi IELTS đã chuyển đổi
+                            hình thức.</li>
+                        <li><b> Đội ngũ giáo viên giàu kinh nghiệm:</b> 100% giáo viên tại ZeZe English sở hữu điểm
+                            IELTS 8.0+ trở lên, có nhiều năm kinh nghiệm giảng dạy thực tế, tâm huyết và luôn cập nhật
+                            phương pháp mới nhất.</li>
+                        <li><b>Lộ trình học cá nhân hóa:</b> Dựa trên năng lực và mục tiêu của bạn, chúng tôi xây dựng
+                            lộ trình riêng biệt, tập trung cải thiện điểm yếu và phát huy điểm mạnh.</li>
+                        <li><b>Cam kết đầu ra rõ ràng:</b> ZeZe English tự tin vào chất lượng đào tạo và có chính sách
+                            cam kết đầu ra minh bạch, đảm bảo quyền lợi cho học viên (Xem chi tiết trong mục FAQ).</li>
+                    </ul>
+
+                    Khóa học IELTS cam kết đầu ra là hình thức luyện thi mà trung tâm hoặc tổ chức sẽ đảm bảo học viên
+                    đạt được điểm IELTS nhất định sau khi kết thúc khóa học. Nếu không đạt, học viên thường được học lại
+                    miễn phí cho đến khi đạt được mục tiêu.
+                    <ul>
+                        <li><b>Tài liệu độc quyền:</b> Bộ tài liệu do thầy Hoàng Minh Hiếu (giám đốc ZeZe English) trực
+                            tiếp biên soạn, bám sát format và kiến thức cần thiết cho kỳ thi IELTS.</li>
+                        <li><b>Môi trường học tập truyền cảm hứng:</b> Cơ sở vật chất hiện đại, không khí lớp học tích
+                            cực và sự hỗ trợ tận tâm từ đội ngũ nhân viên giúp bạn tập trung học tập.</li>
+                    </ul>
+                    </p>
+                </section>
+                <section>
+
+                    <h2>Thông tin đội ngũ giáo viên các khóa học IELTS tại ZeZe English</h2>
+                    <p>ZeZe English tự hào quy tụ đội ngũ giáo viên không chỉ xuất sắc về chuyên môn (IELTS 8.0+) mà còn
+                        giàu kinh nghiệm sư phạm, tâm huyết và luôn cập nhật các phương pháp giảng dạy IELTS mới nhất,
+                        giúp học viên tiến bộ và cải thiện điểm số.
+                    </p>
+                    <table class="GV">
+                        <thead> <!--đầu bảng-->
+                            <tr>
+                                <th>STT</th> <!--cột-->
+                                <th>Họ và tên</th>
+                                <th>Kinh nghiệm/Thành tích</th>
+                            </tr>
+                        </thead>
+
+                        <tbody> <!--nội dung bảng-->
+                            <tr>
+                                <td>1</td> <!--hàng-->
+                                <td>Hoàng Minh Hiếu</td>
+                                <td>- 14 năm kinh nghiệm giảng dạy IELTS. IELTS Overall 8.0. <br>
+                                    - Tốt nghiệp ĐH Ngoại Ngữ – ĐHQGHN – Chuyên ngành Tiếng Anh Sư Phạm.<br>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td> <!--hàng-->
+                                <td>Phạm Hà Thu</td>
+                                <td> - Hơn 8 năm kinh nghiệm, phụ trách các khóa IELTS level cao tại ECE<br>
+                                    - Giáo viên IELTS từ 2019.<br>
+                                    - Tốt nghiệp ĐH Ngoại Ngữ – ĐHQGHN – Chuyên ngành Tiếng Anh Sư Phạm.</td>
+                            </tr>
+                            <tr>
+                                <td>3</td> <!--hàng-->
+                                <td>Nguyễn Thị Mỹ Hạnh</td>
+                                <td>- 6 năm kinh nghiệm giảng dạy IELTS.<br>
+                                    - IELTS Overall 8.0 (Speaking 8.5)<br>
+                                    - Cử nhân Ngôn ngữ Anh <br>
+                                    - Học viện Khoa học Quân sự<br>
+                                    - Chứng chỉ nghiệp vụ sư phạm (2019)<br>
+                                    - Chứng chỉ giảng dạy CELTA (2020).<br>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td> <!--hàng-->
+                                <td>Phạm Thị Khánh Huyền</td>
+                                <td> - Kinh nghiệm 5 năm giảng dạy và thiết kế lộ trình học IELTS<br>
+                                    - Đạt chứng chỉ SAT:750 ,IELTS:8.5<br>
+                                    - Từng học Sư Phạm Tiếng Anh (ĐH Ngoại Ngữ, ĐHQGHN)<br></td>
+                            </tr>
+                            <tr>
+                                <td>5</td> <!--hàng-->
+                                <td>Nguyễn Như Quỳnh</td>
+                                <td>- 3 năm kinh nghiệm luyện thi IELTS.<br>
+                                    - Tốt nghiệp bằng Giỏi Ngôn Ngữ Anh (ĐH Ngoại ngữ – ĐHQGHN)<br>
+                                    - Chứng chỉ Nghiệp vụ sư phạm (Trung học & ĐH/CĐ)<br>
+                                    - Giảng viên thỉnh giảng ĐH Bách khoa Hà Nội.<br>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td> <!--hàng-->
+                                <td>Phạm Kim Ngân</td>
+                                <td>- IELTS Overall 8.5. <br>
+                                    - Thủ khoa đầu ra. <br>
+                                    - Tốt nghiệp loại Xuất sắc khoa Sư phạm Tiếng Anh, Đại học Ngoại ngữ, Đại học Quốc
+                                    gia Hà Nội.<br></td>
+                            </tr>
+                            <tr>
+                                <td>7</td> <!--hàng-->
+                                <td>Nguyễn Khánh Linh</td>
+                                <td>- 05 năm kinh nghiệm dạy IELTS ở các Trung tâm trên địa bàn Hà Nội.<br>
+                                    - Tốt nghiệp cử nhân Đại học Kinh tế Quốc dân.<br>
+                                    - Đồng tác giả giáo trình dạy IELTS tại một số trung tâm lớn.<br>
+                                    - Thành thạo thiết kế học liệu, lesson plan, syllabus và sử dụng EdTech.<br>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section>
+                    <h2>Cập nhật học phí các khóa IELTS tại ZeZe English 2025</h2>
+                    <table class="HP">
+                        <thead> <!--đầu bảng-->
+                            <tr>
+                                <th>Khóa học</th> <!--cột-->
+                                <th>Thời lượng</th>
+                                <th>Học phí Online</th>
+                                <th>Học phí Offline</th>
+                            </tr>
+                        </thead>
+
+                        <tbody> <!--nội dung bảng-->
+                            <tr>
+                                <td>IELTS Foundation A</td> <!--hàng-->
+                                <td>3 tháng</td>
+                                <td>5.920.000</td>
+                                <td>6.580.000</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Foundation B</td> <!--hàng-->
+                                <td>2 tháng</td>
+                                <td>6.920.000</td>
+                                <td>7.580.000</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Basic</td> <!--hàng-->
+                                <td>3 tháng</td>
+                                <td>9.920.000</td>
+                                <td>10.580.000</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Inter</td> <!--hàng-->
+                                <td>2.5 tháng</td>
+                                <td>11.920.000</td>
+                                <td>12.580.000</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Advanced</td> <!--hàng-->
+                                <td>3 tháng</td>
+                                <td>16.920.000</td>
+                                <td>17.580.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><em>(Lưu ý: Học phí có thể thay đổi tùy thuộc vào các chương trình ưu đãi đặc biệt tại từng thời
+                            điểm. Vui lòng liên hệ ZeZe English để được tư vấn lộ trình học phù hợp nhất và cập nhật
+                            thông tin chính xác nhất.)</em></p>
+                    <h2>Lịch khai giảng các khóa học IELTS tháng 10/2025</h2>
+                    <table class="KG">
+                        <thead> <!--đầu bảng-->
+                            <tr>
+                                <th>Khóa học</th> <!--cột-->
+                                <th>Mã lớp</th>
+                                <th>Lịch học</th>
+                                <th>Thời gian khai giảng</th>
+                            </tr>
+                        </thead>
+
+                        <tbody> <!--nội dung bảng-->
+                            <tr>
+                                <td>IELTS Foundation A</td> <!--hàng-->
+                                <td>A1</td>
+                                <td>18h30 - 20h30 (Thứ 3,5)</td>
+                                <td>22/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Foundation A</td> <!--hàng-->
+                                <td>A2</td>
+                                <td>18h30 - 20h30 (Thứ 2,4)</td>
+                                <td>14/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Basic</td> <!--hàng-->
+                                <td>Ba1</td>
+                                <td>15h - 17h (Thứ 4,6)</td>
+                                <td>21/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Inter</td> <!--hàng-->
+                                <td>In1</td>
+                                <td>14h - 16h (Thứ 4,6)</td>
+                                <td>21/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Advanced</td> <!--hàng-->
+                                <td>Ad1</td>
+                                <td>15h - 17h (Thứ 2,5)</td>
+                                <td>22/10/2025</td>
+                            </tr>
+                            <td>IELTS Basic</td> <!--hàng-->
+                            <td>Ba2</td>
+                            <td>15h - 17h (Thứ 4,6)</td>
+                            <td>25/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Inter</td> <!--hàng-->
+                                <td>In2</td>
+                                <td>14h - 16h (Thứ 3,6)</td>
+                                <td>27/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td>IELTS Advanced</td> <!--hàng-->
+                                <td>Ad2</td>
+                                <td>15h - 17h (Thứ 3,5)</td>
+                                <td>31/10/2025</td>
+                            </tr>
+                            <tr>
+                        </tbody>
+                    </table>
+
+                </section>
+
+                <section>
+                    <p>Bạn có thể liên hệ ngay với ZeZe hoặc điền thông tin theo form dưới đây, chúng tôi sẽ liên hệ để
+                        tư vấn và sắp xếp lịch học hợp lý cho bạn.</p>
+
+                    <form class="thong_tin_lien_he">
+                        <div class="form-row"> <!--nhóm ô nhập thành 1 hàng-->
+                            <label for="fullname">Họ và tên<span>*</span></label>
+                            <!--span đánh dấu đỏ bắt buộc nhập,label dán nhãn cho input-->
+                            <input type="text" id="fullname" name="fullname" placeholder="Họ và tên" required>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="Birthday">Năm sinh<span>*</span></label>
+                            <input type="text" id="Birthday" name="Birthday" placeholder="Năm sinh" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="Telephone">Số điện thoại<span>*</span></label>
+                            <input type="tel" id="Telephone" name="Telephone" placeholder="Số điện thoại" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="Email">Email</label>
+                            <input type="email" id="Email" name="Email" placeholder="Email">
+                        </div>
+                        <div class="form-row">
+                            <label for="khoahoc">Khóa học quan tâm<span>*</span></label>
+                            <select id="khoahoc" name="khoahoc" required>
+                                <option value="">---</option>
+                                <option value="Ielts1">IELTS cơ bản</option>
+                                <option value="Ielts2">IELTS cấp tốc</option>
+                                <option value="Sat">SAT</option>
+                                <option value="PhatAm">Phát âm</option>
+                                <option value="nguphap">Ngữ pháp</option>
+                            </select>
+                        </div>
+                        <p> <input type="submit" value="Gửi yêu cầu tư vấn">
+                        </p>
+                    </form>
+
+            </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="https://instagram.com"><img src="images/instagram.png" alt="Instagram"></a>
+                    <a href="https://twitter.com"><img src="images/twitter.png" alt="Twitter"></a>
+                </div>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Khóa học</h4>
+                <ul>
+                    <li><a href="cd1.html">IELTS cơ bản</a></li>
+                    <li><a href="cd2.html">IELTS cấp tốc</a></li>
+                    <li><a href="cd3.html">SAT</a></li>
+                    <li><a href="cd4.html">Phát âm</a></li>
+                    <li><a href="cd5.html">Ngữ pháp</a></li>
+                </ul>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Các cơ sở</h4>
+                <ul>
+                    <li><strong>Cơ sở 1:</strong> Trần Duy Hưng, Hà Nội</li>
+                    <li><strong>Cơ sở 2:</strong> Hoàng Minh Giám, Hà Nội</li>
+                    <li><strong>Cơ sở 3:</strong> Nguyễn Khánh Toàn, Hà Nội</li>
+                </ul>
+            </div>
+            <div class="footer-section footer-contact">
+                <h4>Công ty chúng tôi</h4>
+                <p><img src="images/gps.png" alt="Địa chỉ"> Hà Nội (Trụ sở)</p>
+                <p><img src="images/mail.png" alt="Email"> info@zeze.edu.vn</p>
+                <p><img src="images/telephone.png" alt="Điện thoại"> 0982.166.634</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 ZeZe English - All rights reserved
+        </div>
+    </footer>
+</body>
+
+</html>

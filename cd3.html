@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Khóa học SAT</title>
+    <link href='https://fonts.googleapis.com/css?family=Marko+One' rel='stylesheet' type='text/css'>
+    <style>
+        /* Reset & cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+        h1,
+        h2,
+        h3 {
+            color: #00537a;
+        }
+
+        h1 {
+            font-weight: bold;
+            font-size: 2em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+        }
+
+        /* ===== Thanh chạy chữ ===== */
+        .infiniteslide_wrap {
+            width: 100%;
+            overflow: hidden;
+            background: white;
+            /* vàng nổi bật */
+            padding: 15px 0;
+            /* tăng khoảng cách */
+            display: flex;
+            align-items: center;
+            /* căn giữa chữ theo chiều dọc */
+        }
+
+        .slide-track {
+            display: flex;
+            animation: slide 15s linear infinite;
+        }
+
+        .infiniteslide {
+            padding-right: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #00537a;
+            padding: 10px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+        }
+
+        .logo span a {
+            color: #ffcc00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu li a {
+            color: #ffba42;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .menu li a:hover {
+            text-decoration: underline;
+        }
+
+        .cta {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cta:hover {
+            background-color: #ffdb4d;
+        }
+
+        /* Section màu vàng */
+        .yellow-section {
+            background-color: #ffcc00;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        figure img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            margin: auto;
+        }
+
+        figure figcaption {
+            text-align: center;
+            font-size: 14px;
+            color: gray;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* Bảng */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #333;
+            padding: 12px 20px;
+        }
+
+        table thead th {
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .GV td {
+            text-align: left;
+        }
+
+        .HP td,
+        .KG td {
+            text-align: center;
+        }
+
+        /* Form */
+        form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form label {
+            font-weight: bold;
+            display: block;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fbfbfb;
+        }
+
+        form input[type="submit"] {
+            width: 30%;
+            margin: 0 auto;
+            background-color: #00537a;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+        }
+
+        form span {
+            color: red;
+        }
+
+        /* Layout sidebar */
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr 260px;
+            gap: 20px;
+            padding: 28px 16px;
+        }
+
+        .sidebar-left,
+        .sidebar-right {
+            background: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #ddd;
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+        }
+
+        .sidebar-left ul {
+            list-style: none;
+        }
+
+        .sidebar-left ul li a {
+            text-decoration: none;
+            color: #00537a;
+        }
+
+        /* Footer */
+        footer {
+            background: #00537a;
+            color: #ddd;
+            padding: 40px 20px;
+        }
+
+        footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffba42;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-links ul,
+        .footer-contact p {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .footer-contact img {
+            width: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons img {
+            width: 32px;
+            transition: transform 0.3s;
+        }
+
+        .social-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #aaa;
+            margin-top: 20px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-left,
+            .sidebar-right {
+                position: relative;
+                top: 0;
+            }
+
+            form input[type="submit"] {
+                width: 50%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header chạy chữ -->
+    <div class="infiniteslide_wrap">
+        <div class="slide-track">
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+            <div class="infiniteslide">🎉 Welcome to ZeZe English Center 🎉</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo1.png" alt="Logo">
+            <span><a href="index.html">ZeZe English</a></span>
+        </div>
+        <ul class="menu">
+            <li><a href="course.html">Lịch học</a></li>
+            <li><a href="teacher.html">Giáo viên ZeZe</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+        </ul>
+        <a href="dangkythithu.html" class="cta">Đăng ký </a>
+
+    </header>
+
+
+    <!-- Header -->
+    <header class="blog-header">
+        <section class="yellow-section">
+            <h1>Blog ZEZE English</h1>
+            <h2><a href="#information">Đăng ký khoá học ngay hôm nay</a></h2>
+            <p>Thư viện kiến thức tiếng Anh: ngữ pháp, bí quyết luyện thi IELTS, SAT, tài liệu tự học chất lượng.</p>
+        </section>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar-left">
+            <h3>Tóm Tắt Nội Dung</h3>
+            <ul class="toc">
+                <li><a href="#intro">Giới thiệu chung</a></li>
+                <li><a href="#pricing">Thông tin chi tiết</a></li>
+                <li><a href="#details">Báo giá</a></li>
+                <li><a href="#faq">Lịch khai giảng</a></li>
+                <li><a href="#information">Thông tin tư vấn</a></li>
+            </ul>
+        </aside>
+
+
+        <main class="container"> <!--thêm vào để bao hàm lại ndung dễ sửa trong css-->
+
+            <section>
+                <h1>CHINH PHỤC SAT 1500+ TỪ CON SỐ 0</h1>
+                <p>Bạn đang chạy đua với thời gian để đạt điểm SAT như mong muốn, phục vụ cho mục tiêu du học hay xét
+                    tuyển quốc tế? Khóa học SAT cấp tốc tại Trung tâm Ngoại ngữ ZeZe được thiết kế khoa học, giúp bạn
+                    rút ngắn đáng kể thời gian ôn luyện mà vẫn nắm vững kiến thức toàn diện. Với lộ trình tinh gọn và hệ
+                    thống bài tập sát chuẩn, học viên có thể cải thiện điểm số nhanh chóng chỉ sau vài tháng, tự tin
+                    chinh phục các trường đại học mơ ước.</p>
+                <figure><img src="images/BTnhom1_anh8.jpg">
+                    <figcaption>Khóa học SAT - uy tín - chất lượng - cam kết đầu ra</figcaption>
+                </figure>
+                <h2>Khóa luyện thi SAT của ZeZe có gì đặc biệt</h2>
+                <p>
+                <ul>
+                    <li><b>Giáo viên đứng lớp kỳ cựu</b></li>
+                    Đội ngũ giáo viên của ZeZe là những giáo viên kì cựu, có nhiều năm kinh nghiệm giảng dạy toán tại
+                    các trường Đại học,
+                    giảng dạy chuyên sâu SAT verbal & SAT math với nhiều học viên đạt điểm SAT 1500+ <br>
+                    <li><b>Chương trình học cá nhân hóa với nội dung đa dạng</b></li>
+                    ZeZe đưa ra kế hoạch học tập dựa trên năng lực thực của học sinh để phát huy cũng như cải thiện kỹ
+                    năng của học sinh một cách phù hợp nhất<br>
+
+                    <li><b>Luyện tập tăng cường cùng chiến lược luyện đề chuyên sâu</b></li>
+                    Giúp củng cố vốn từ vựng và khả năng phân tích bài đọc, giúp học sinh trở nên quen thuộc với bài thi
+                    và tự tin nâng cấp điểm Verbal lên mức 700-800 sau khóa học<br>
+                </ul>
+                </p>
+            </section>
+
+            <section>
+                <h2>Lộ trình học SAT tại ECE</h2>
+                <p>
+                <figure>
+                    <img src="images/BTnhom1_anh7.jpg">
+                    <figcaption>Xây dựng lộ trình học SAT tại ZeZe English</figcaption>
+                </figure>
+                <ul>
+                    <h3>Giai đoạn 1: SAT BASIC (0 - 400+)</h3>
+                    <li><b>Khóa học này dành cho ai?</b></li>
+                    Lộ trình học này dành cho học sinh chưa biết về SAT, có nền tảng ngữ pháp yếu hoặc hổng nhiều về ngữ
+                    pháp, chưa từng học về tư duy logic và vốn từ vựng mỏng, điểm SAT dưới 380 điểm.<br>
+                    – Khoá học trang bị cho học sinh những kiến thức ngữ pháp cơ bản nhất về từ loại, mệnh đề, câu phức
+                    hợp, cách phân tích câu, giới thiệu các liên từ thông dụng, các từ vựng hay dùng và những nền tảng
+                    đầu tiên về logic và xử lý số liệu trong SAT.<br>
+                    – Khi hết khoá, học sinh có trình độ tương đương với 400 điểm Reading & Writing của SAT trở lên.
+                    <li><b>Nội dung chương trình học</b></li>
+                    Những kiến thức cơ bản được dạy trong khoá bao gồm:<br>
+                    – Giới thiệu chi tiết các dạng câu hỏi trong đề SAT để học sinh có hình dung cụ thể về bài thi.<br>
+                    – Trang bị những kiến thức ngữ pháp cơ bản nhất về từ loại, mệnh đề, câu phức hợp, các thì ngữ pháp,
+                    sự thống nhất giữa chủ ngữ và động từ, quy tắc song song, đại từ, cách phân tích câu. Giới thiệu các
+                    liên từ thông dụng.<br>
+                    – Trang bị những nền tảng đầu tiên về logic và xử lý số liệu trong SAT.<br>
+                    – Cung cấp 220 từ vựng cơ sở trong văn viết tiếng Anh.
+                    <li>
+                        <h4>Thời lượng & học phí: 13 buổi/ 26h học – 6.500.000 VND</h4>
+                    </li>
+                    <h3>Giai đoạn 2: SAT INTER (380 - 580+)</h3>
+                    <li><b>Khóa học này dành cho ai?</b></li>
+                    Lớp học dành cho học sinh đã vững nền tảng cơ bản về ngữ pháp tiếng Anh và có những khái niệm ban
+                    đầu về tư duy logic.
+                    <li><b>Nội dung chương trình học</b></li>
+                    – Cung cấp phương pháp tư duy then chốt trong logic tiếng Anh, được trang bị kỹ năng để làm thành
+                    công những dạng bài xuất hiện dày đặc trong đề SAT- về liên từ, dấu câu, notes, main ideas, main
+                    purpose, overall structure, most effectively illustrate the claim, v.v.<br>
+                    – Học sinh cũng được học thơ ca Mỹ và cách xử lý số liệu, đồ thị trong bài đọc tiếng Anh.<br>
+                    – Các dạng bài pha trộn giữa tính kỹ thuật và sự lãng mạn, bay bổng của ngôn ngữ để tạo nên một khoá
+                    học cân bằng và thú vị cho học sinh.<br>
+                    – Song song với kiến thức, các bạn còn được trang bị 500 từ vựng do cô giáo công phu biên soạn. Khi
+                    hoàn thiện tốt khoá học, các bạn có thể đạt từ 580 điểm trở lên.
+                    <li>
+                        <h4>Thời lượng & học phí: 25 buổi/ 50h học – 12.500.000 VND</h4>
+                    </li>
+                    <h3>Giai đoạn 3: SAT ADVANCED (580 - 680+)</h3>
+                    <li><b>Khóa học này dành cho ai?</b></li>
+                    Lớp học Advanced dành cho học sinh có điểm đầu vào 580+, vững vàng trong các dạng bài ở những khoá
+                    trước và đặt mục tiêu 1400 – 1500 trở lên trong kỳ thi SAT.
+                    <li><b>Nội dung chương trình học</b></li>
+                    – Lớp học này được thiết kế đặc biệt để dạy chuyên sâu những kỹ thuật cao cấp để xử lý những dạng
+                    bài khó nhất và tư duy tinh tế nhất trong SAT.<br>
+                    – Học sinh được thoả sức thử thách bản thân trong những tư duy tinh tế và cách hỏi lắt léo nhất của
+                    SAT.<br>
+                    – Ở nửa cuối của khoá học, học sinh được luyện đề để trải nghiệm các phong cách ra đề khác nhau cũng
+                    như rút kinh nghiệm trực tiếp từ các đề thi thật tại Mỹ và tập hợp các bộ đề tinh tuyển của cô giáo,
+                    qua đó các bạn trở nên nhuần nhuyễn các kiến thức đã được học, cải thiện mạnh mẽ kỹ năng, độ chính
+                    xác và điểm số.<br>
+                    <li>
+                        <h4>Thời lượng & học phí: 25 buổi/ 50h học – 12.500.000 VND</h4>
+                    </li>
+                </ul>
+                </p>
+            </section>
+
+            <section>
+                <h2>Tại sao chứng chỉ SAT quan trọng?</h2>
+                <p>
+                <ul style="list-style-type:disc;">
+                    <li><b>Tạo lợi thế khi hoàn thiện hồ sơ du học</b></li>
+                    Đối với những học sinh và sinh viên đang ấp ủ ước mơ du học, đặc biệt là du học Mỹ, việc tham gia kỳ
+                    thi và lấy chứng chỉ SAT là bước cần thiết để hoàn thiện hồ sơ du học. Điểm SAT càng cao, cơ hội
+                    được nhận vào các trường đại học danh tiếng càng cao. Hoàn thành kỳ thi SAT sớm giúp bạn có thêm
+                    thời gian và sự chủ động trong việc chuẩn bị hồ sơ, giảm bớt áp lực và tăng cơ hội thành công.
+                    <li><b>Hoàn thiện hồ sơ xét tuyển vào các trường đại học top đầu Việt Nam</b></li>
+                    Không chỉ mang lại lợi thế đối với du học, chứng chỉ SAT còn giúp bạn hoàn thiện hồ sơ xét tuyển vào
+                    các trường đại học top đầu tại Việt Nam. Nhiều trường đại học uy tín trong nước bắt đầu công nhận và
+                    sử dụng điểm SAT như một tiêu chí quan trọng trong hoạt động tuyển sinh, trong đó có thể kể tới Đại
+                    học Bách khoa Hà Nội, Đại học Ngoại thương, Đại học Kinh tế quốc dân... Do đó, điểm SAT cao sẽ giúp
+                    hồ sơ được nổi bật cũng như tăng lợi thế so với những ứng viên khác.
+                    <li><b>Đánh giá toàn diện năng lực cá nhân</b></li>
+                    Kỳ thi SAT không chỉ là một bài kiểm tra thông thường mà là công cụ đánh giá chuẩn hóa năng lực đầu
+                    vào cho bậc đại học. Bài thi này sẽ kiểm tra khả năng lập luận, phân tích và tư duy phản biện, giúp
+                    học sinh có thể hiểu rõ hơn về điểm mạnh và điểm yếu của mình. Từ đó, bạn có thể tập trung phát huy
+                    những kỹ năng vượt trội và cải thiện những khía cạnh cần nâng cao, tạo nền tảng vững chắc cho quá
+                    trình học tập ở đại học.
+                    <form>
+                        <p> <input type="submit" value="Đăng ký học ngay">
+                        </p>
+                    </form>
+
+                </ul>
+
+
+                Khóa học IELTS cam kết đầu ra là hình thức luyện thi mà trung tâm hoặc tổ chức sẽ đảm bảo học viên đạt
+                được điểm IELTS nhất định sau khi kết thúc khóa học. Nếu không đạt, học viên thường được học lại miễn
+                phí cho đến khi đạt được mục tiêu.
+            </section>
+
+            <section>
+
+                <h2>Thông tin lịch học và học phí khóa IELTS cấp tốc tại ZeZe English </h2>
+                <h3>Cập nhật học phí các khóa IELTS tại ZeZe English 2025</h3>
+                <table class="HP">
+                    <thead> <!--đầu bảng-->
+                        <tr>
+                            <th>Khóa học</th> <!--cột-->
+                            <th>Số giờ học</th>
+                            <th>Số buổi học</th>
+                            <th>Đầu vào</th>
+                            <th>Đầu ra</th>
+                        </tr>
+                    </thead>
+
+                    <tbody> <!--nội dung bảng-->
+                        <tr>
+                            <td>SAT Cấp tốc Inter</td> <!--hàng-->
+                            <th>50 tiếng</th>
+                            <th>20 buổi</th>
+                            <th>600+</th>
+                            <td><b>700+</b></td>
+                        </tr>
+                        <tr>
+                            <td>SAT Cấp tốc Foundation</td> <!--hàng-->
+                            <th>50 tiếng</th>
+                            <th>20 buổi</th>
+                            <th>400 - 500</th>
+                            <td><b>600+</b></td>
+                        </tr>
+                        <tr>
+                            <td>SAT Maths</td> <!--hàng-->
+                            <th>20 tiếng</th>
+                            <th>10 buổi</th>
+                            <th>--</th>
+                            <td>--</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+                <p>
+                <ul>Học phí trên đã bao gồm:
+                    <li> Toàn bộ giáo trình độc quyền được biên soạn bởi đội ngũ học thuật ZeZe.</li>
+                    <li> Tài liệu học tập bổ trợ, bài tập thực hành đa dạng.</li>
+                    <li>Các bài kiểm tra đánh giá năng lực định kỳ trong suốt khóa học.</li>
+                    <li>Đặc biệt: Miễn phí tham gia Thi thử SAT trên máy tính tại phòng Lab hiện đại của ZeZe, mô phỏng
+                        100% kỳ thi thật.</li>
+                </ul>
+                </p>
+
+            </section>
+
+            <section>
+                <h2>Câu hỏi thường gặp</h2>
+                <ul>
+                    <li><b>Khóa học SAT cấp tốc khác gì khóa SAT thường?</b></li>
+                    Trả lời: Khác biệt chính là <b>tốc độ và cường độ</b>. Khóa cấp tốc diễn ra trong thời gian ngắn hơn
+                    (~1.5 – 2 tháng), học nhiều buổi hơn mỗi tuần, sĩ số nhỏ (tối đa 15 học viên). Nội dung và chất
+                    lượng giảng dạy vẫn được đảm bảo tương đương.
+                    <li><b>Người mới bắt đầu có thể đạt SAT 1400+ chỉ sau 1 – 2 tháng học cấp tốc không?</b></li>
+                    Trả lời: Không. SAT đòi hỏi nền tảng Toán và Tiếng Anh học thuật vững chắc. Với học viên mất gốc
+                    hoặc mới bắt đầu, 1 – 2 tháng chỉ đủ để làm quen và cải thiện cơ bản. Thông thường, để đạt mức
+                    1400+, bạn cần ít nhất 4 – 6 tháng ôn luyện nghiêm túc.
+                    <li><b>ZeZe có cam kết đầu ra cho SAT cấp tốc không?</b></li>
+                    Trả lời: CÓ. ZeZe áp dụng chính sách cam kết đầu ra bằng văn bản rõ ràng. Nếu đáp ứng đủ điều kiện
+                    chuyên cần và hoàn thành bài tập nhưng chưa đạt mục tiêu, bạn sẽ được học lại miễn phí.
+                    <li><b>Học SAT cấp tốc trong 1 tháng có đủ không?</b></li>
+                    Trả lời: Không. 1 tháng chỉ phù hợp để luyện lại các kỹ năng đã có hoặc làm quen với cấu trúc đề
+                    thi. Thời gian tối thiểu để hoàn thành hiệu quả một level SAT cấp tốc là khoảng 1.5 – 2 tháng.
+                    <li><b>Học SAT cấp tốc 3 tháng tại ZeZe có thể tăng tối đa bao nhiêu điểm?</b></li>
+                    Trả lời: Nếu nỗ lực và theo sát chương trình, bạn có thể tăng tối đa 200 – 300 điểm sau 3 tháng. Tuy
+                    nhiên, kết quả cụ thể còn phụ thuộc vào xuất phát điểm và mức độ cam kết học tập của bạn.
+                    <li><b>Lượng bài tập và thời gian tự học có nhiều không?</b></li>
+                    Trả lời: Có. SAT cấp tốc đòi hỏi học viên làm nhiều bài tập luyện đề và dành thêm th
+                </ul>
+            </section>
+
+            <section>
+                <p>Bạn có thể liên hệ ngay với ZeZe hoặc điền thông tin theo form dưới đây, chúng tôi sẽ liên hệ để tư
+                    vấn và sắp xếp lịch học hợp lý cho bạn.</p>
+
+                <form class="thong_tin_lien_he">
+                    <div class="form-row"> <!--nhóm ô nhập thành 1 hàng-->
+                        <label for="fullname">Họ và tên<span>*</span></label>
+                        <!--span đánh dấu đỏ bắt buộc nhập,label dán nhãn cho input-->
+                        <input type="text" id="fullname" name="fullname" placeholder="Họ và tên" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="Birthday">Năm sinh<span>*</span></label>
+                        <input type="text" id="Birthday" name="Birthday" placeholder="Năm sinh" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="Telephone">Số điện thoại<span>*</span></label>
+                        <input type="tel" id="Telephone" name="Telephone" placeholder="Số điện thoại" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="Email">Email</label>
+                        <input type="email" id="Email" name="Email" placeholder="Email">
+                    </div>
+                    <div class="form-row">
+                        <label for="khoahoc">Khóa học quan tâm<span>*</span></label>
+                        <select id="khoahoc" name="khoahoc" required>
+                            <option value="">---</option>
+                            <option value="Ielts1">IELTS cơ bản</option>
+                            <option value="Ielts2">IELTS cấp tốc</option>
+                            <option value="Sat">SAT</option>
+                            <option value="PhatAm">Phát âm</option>
+                            <option value="nguphap">Ngữ pháp</option>
+                        </select>
+                    </div>
+                    <p> <input type="submit" value="Gửi yêu cầu tư vấn">
+                    </p>
+                </form>
+
+        </main>
+
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="https://instagram.com"><img src="images/instagram.png" alt="Instagram"></a>
+                    <a href="https://twitter.com"><img src="images/twitter.png" alt="Twitter"></a>
+                </div>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Khóa học</h4>
+                <ul>
+                    <li><a href="cd1.html">IELTS cơ bản</a></li>
+                    <li><a href="cd2.html">IELTS cấp tốc</a></li>
+                    <li><a href="cd3.html">SAT</a></li>
+                    <li><a href="cd4.html">Phát âm</a></li>
+                    <li><a href="cd5.html">Ngữ pháp</a></li>
+                </ul>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>Các cơ sở</h4>
+                <ul>
+                    <li><strong>Cơ sở 1:</strong> Trần Duy Hưng, Hà Nội</li>
+                    <li><strong>Cơ sở 2:</strong> Hoàng Minh Giám, Hà Nội</li>
+                    <li><strong>Cơ sở 3:</strong> Nguyễn Khánh Toàn, Hà Nội</li>
+                </ul>
+            </div>
+            <div class="footer-section footer-contact">
+                <h4>Công ty chúng tôi</h4>
+                <p><img src="images/gps.png" alt="Địa chỉ"> Hà Nội (Trụ sở)</p>
+                <p><img src="images/mail.png" alt="Email"> info@zeze.edu.vn</p>
+                <p><img src="images/telephone.png" alt="Điện thoại"> 0982.166.634</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 ZeZe English - All rights reserved
+        </div>
+    </footer>
+</body>
+
+</html>
